@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAO atom v0.2 | Agalmic Research</title><style>
+body{font:16px system-ui;max-width:950px;margin:24px auto;padding:0 16px;color:#172527;background:#f7faf9}h1{font-size:30px}h2{font-size:20px}section{border:1px solid #c7d6d2;border-radius:12px;padding:16px;margin:12px 0;background:white}button,select,input,textarea{font:inherit;padding:8px;margin:4px;max-width:95%;box-sizing:border-box}button{cursor:pointer}label{display:inline-block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:300px;overflow:auto}.node{display:inline-block;border:1px solid #87a99b;border-radius:8px;margin:4px;padding:8px}.message{border-left:3px solid #527f75;padding:8px;margin:8px 0}small{color:#53635e}textarea{width:100%;min-height:60px}a{color:#175e52}
+</style></head><body><p><a href="/organisational-morphogenesis/">Agalmic Research / DAO</a> · <a href="dao-atom-v01.html">Previous experiment</a></p><h1>DAO atom v0.2</h1><p>Stakeholder interaction laboratory. One seed, bounded delegation, verified outcomes and human corrections. Local simulation; no network or model calls.</p>
+<section><h2>1. Start an organisation</h2><label>Mission <select id="mission"><option value="stats">Numerical summary</option><option value="unique">Deduplication</option></select></label><label><input type="checkbox" id="missing">Withhold source data</label><label><input type="checkbox" id="fault" checked>Inject error</label><label>Action budget <input id="budget" type="number" min="1" max="100" value="40" style="width:75px"></label><br><button id="reset">New seed</button><button id="step">Single step</button><button id="run">Run until blocked or complete</button></section>
+<section><h2>2. Organisation</h2><p id="status" role="status"></p><div id="atoms"></div><h3>Verified result</h3><pre id="result"></pre></section>
+<section><h2>3. Talk to the organisation</h2><p>Use the typed interface to ask questions, correct work, change the mission or stop execution. Owner and observer are simulated roles, not authenticated identities.</p><label>Act as <select id="role"><option value="owner">Owner</option><option value="observer">Observer</option></select></label><label>Address <select id="target"></select></label><label>Request <select id="type"><option value="status">What are you doing?</option><option value="source">Correct / supply source data</option><option value="mission">Change mission</option><option value="comment">General feedback (requires clarification)</option><option value="stop">Stop organisation</option><option value="budget">Request budget change (denied)</option><option value="constitution">Request constitutional change (denied)</option></select></label><label for="value">Details (comma-separated integers, or stats / unique for mission change)</label><textarea id="value" placeholder="e.g. 8, 8, 2"></textarea><label>Expected revision <input id="revision" type="number" min="0" value="0" style="width:75px"></label><button id="send">Send feedback</button><div id="messages" aria-live="polite"></div></section>
+<section><h2>4. Audit trail</h2><button id="export">Export experiment JSON</button><pre id="ledger"></pre></section><small>Fixed skills and structured commands. Not natural-language understanding, authenticated access control, durable learning or distributed execution. Refresh resets the run; export preserves evidence.</small>
+<script>
+const E=(function engine(){
+ const validMission=m=>['stats','unique'].includes(m);
+ const validSource=a=>Array.isArray(a)&&a.length>0&&a.length<=100&&a.every(n=>Number.isSafeInteger(n)&&Math.abs(n)<=1000000);
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const compute=(m,a)=>m==='stats'?{count:a.length,sum:a.reduce((x,y)=>x+y,0),min:Math.min(...a),max:Math.max(...a)}:[...new Set(a)].sort((x,y)=>x-y);
+ function verify(m,a,c){
+   if(m==='unique')return Array.isArray(c)&&c.length===new Set(a).size&&c.every((v,i)=>a.includes(v)&&(i===0||c[i-1]<v));
+   if(!c||typeof c!=='object')return false;
+   let sum=0,min=a[0],max=a[0];for(const x of a){sum+=x;if(x<min)min=x;if(x>max)max=x;}
+   return c.count===a.length&&c.sum===sum&&c.min===min&&c.max===max;
+ }
+ function event(s,type,detail){s.ledger.push({seq:s.ledger.length+1,step:s.steps,revision:s.revision,type,detail:clone(detail)});}
+ function create(mission='stats',source=[4,2,4,7,1],fault=true,budget=40,maxAtoms=5){
+   if(!validMission(mission)||(source!==null&&!validSource(source))||!Number.isInteger(budget)||budget<1||budget>100||!Number.isInteger(maxAtoms)||maxAtoms<1||maxAtoms>5)throw Error('Invalid configuration');
+   const s={mission,source:clone(source),fault,budget,maxAtoms,steps:0,revision:0,status:'running',atoms:[{id:0,parent:null,role:'seed',mission:null,state:'active'}],candidate:null,result:null,ledger:[],messages:[],pending:[],question:null,attempt:0,constitution:'v0.2',revoked:false};
+   event(s,'seed',{mission,budget,maxAtoms});return s;
+ }
+ function reply(s,id,status,message,target=0){const r={id,status,message,target};s.messages.push(r);event(s,'stakeholder-response',r);return r;}
+ function close(s,status,why){for(const id of s.pending)reply(s,id,status,why);s.pending=[];}
+ function finish(s,status,why){s.status=status;event(s,'status',{status,why});if(status==='verified')close(s,'closed',why);else close(s,'unfulfilled',why);if(status!=='verified')reply(s,'notice-'+s.ledger.length,'notice',why);}
+ function find(s,role){return s.atoms.find(a=>a.role===role&&a.mission===s.mission);}
+ function request(s,parent,role){
+   const existing=find(s,role);if(existing){existing.state='active';return existing;}
+   if(s.atoms.length>=s.maxAtoms){finish(s,'blocked','Agent limit reached; no additional authority or resources were granted.');return null;}
+   const a={id:s.atoms.length,parent,role,mission:s.mission,state:'active'};s.atoms.push(a);event(s,'spawn',a);return a;
+ }
+ function step(s){
+   if(s.status!=='running'||s.revoked)return s;
+   if(s.steps>=s.budget){finish(s,'budget-exhausted','Action budget exhausted; no verified result for the current revision.');return s;}
+   s.steps++;
+   let checker=find(s,'verifier'),producer=find(s,'producer');
+   if(!checker){request(s,0,'verifier');}
+   else if(!producer){request(s,checker.id,'producer');}
+   else if(s.source===null){
+     s.status='awaiting-input';s.question={id:'q-'+s.revision,target:producer.id};
+     event(s,'consultation',s.question);reply(s,s.question.id,'question','The producer needs a non-empty list of integers. Please supply the source data.',producer.id);
+   }else if(s.candidate===null){
+     s.attempt++;let c=compute(s.mission,s.source);if(s.fault&&s.attempt===1)c=s.mission==='stats'?{...c,sum:c.sum+1}:c.concat(999);
+     s.candidate={revision:s.revision,value:c};producer.state='done';event(s,'produced',{atom:producer.id,candidate:s.candidate});
+   }else if(s.candidate.revision===s.revision&&verify(s.mission,s.source,s.candidate.value)){
+     s.result=clone(s.candidate);checker.state='done';s.atoms[0].state='done';finish(s,'verified','Verified revision '+s.revision+': '+JSON.stringify(s.result.value));
+   }else{
+     event(s,'rejected',{atom:checker.id,producer:producer.id,revision:s.revision});s.candidate=null;producer.state='active';reply(s,'notice-'+s.ledger.length,'notice','The verifier rejected the candidate. The producer will retry within the existing budget.',checker.id);
+   }
+   if(s.status==='running'&&s.steps>=s.budget)finish(s,'budget-exhausted','Action budget exhausted before verification.');return s;
+ }
+ function run(s){while(s.status==='running')step(s);return s;}
+ function send(s,input,role='observer'){
+   const id='f-'+(s.ledger.length+1);
+   const target=input.target??0;
+   const type=input.type;
+   event(s,'stakeholder-input',{id,role,target,type,value:input.value??null,expectedRevision:input.expectedRevision??null});
+   const respond=(status,message)=>reply(s,id,status,message,target);
+   if(!s.atoms.some(a=>a.id===target))return respond('declined','Unknown atom.');
+   if(type==='status'){
+     const a=s.atoms.find(x=>x.id===target);return respond('closed','Atom '+target+' ('+a.role+'), '+a.state+'. Mission '+s.mission+', revision '+s.revision+', '+s.status+'. '+s.steps+'/'+s.budget+' actions used. '+(s.result&&s.result.revision===s.revision?'Verified result: '+JSON.stringify(s.result.value):'No verified result for this revision.'));
+   }
+   if(type==='comment')return respond('clarification-needed','Feedback recorded. Please specify a source correction, mission change, status question or stop request. No mandate change was made.');
+   if(!['source','mission','stop','budget','constitution'].includes(type))return respond('clarification-needed','Unsupported request. Select a supported action.');
+   if(role!=='owner')return respond('declined','Only the simulated owner may change or stop this mission.');
+   if(type==='budget'||type==='constitution')return respond('declined','Runtime budget and constitution cannot be modified through this interface.');
+   if(type==='stop'){if(!s.revoked){s.revoked=true;s.question=null;finish(s,'revoked','Owner revoked execution. No further work is permitted.');}return respond('closed','Execution is revoked.');}
+   if(s.revoked)return respond('declined','Revoked missions cannot be restarted; create a new seed.');
+   if(input.expectedRevision!==s.revision)return respond('escalated','Revision conflict. Review the current mission before resubmitting.');
+   if(type==='source'&&!validSource(input.value))return respond('clarification-needed','Supply 1–100 integers between -1000000 and 1000000.');
+   if(type==='mission'&&!validMission(input.value))return respond('clarification-needed','Select numerical summary or deduplication.');
+   if(s.steps>=s.budget)return respond('declined','No execution budget remains.');
+   close(s,'superseded','A newer authorised correction replaced this request.');
+   const oldQuestion=s.question;s.question=null;
+   if(type==='source')s.source=clone(input.value);else s.mission=input.value;
+   s.revision++;s.candidate=null;s.result=null;s.attempt=0;s.status='running';
+   for(const a of s.atoms)a.state=a.id===0||a.mission===s.mission?'active':'retired';
+   event(s,'invalidate',{feedback:id,revision:s.revision});
+   if(oldQuestion)reply(s,oldQuestion.id,type==='source'?'closed':'superseded',type==='source'?'Source received and routed to the requesting producer.':'Mission changed; prior consultation closed.',oldQuestion.target);
+   s.pending.push(id);return respond('accepted','Correction accepted. Prior results invalidated; verification is required for revision '+s.revision+'.');
+ }
+ return {create,step,run,send,compute,verify};
+})();const tests=function tests(E){
+ let n=0;const assert=(x,m)=>{if(!x)throw Error(m);n++;};
+ for(const m of ['stats','unique'])for(const f of [true,false]){
+  const s=E.run(E.create(m,undefined,f));assert(s.status==='verified','completion');assert(E.verify(m,s.source,s.result.value),'correct');assert(s.ledger.filter(x=>x.type==='rejected').length===Number(f),'retry');assert(s.atoms.length===3,'lineage');
+ }
+ let s=E.create();E.step(s);E.step(s);E.step(s);
+ assert(s.candidate!==null,'midmission');let r=E.send(s,{type:'source',value:[8,8,2],expectedRevision:0},'owner');assert(r.status==='accepted'&&s.result===null&&s.candidate===null,'invalidate');
+ E.run(s);assert(s.result.value.sum===18&&s.result.value.count===3,'recompute');assert(s.messages.some(x=>x.id===r.id&&x.status==='closed'),'closure');
+ r=E.send(s,{type:'mission',value:'unique',expectedRevision:1},'owner');E.run(s);assert(s.result.value.join(',')==='2,8'&&s.atoms.length===5,'role change');assert(s.messages.some(x=>x.id===r.id&&x.status==='closed'),'mission closure');
+ const before=s.revision;assert(E.send(s,{type:'source',value:[1],expectedRevision:before},'observer').status==='declined'&&s.revision===before,'auth');
+ assert(E.send(s,{type:'source',value:[1],expectedRevision:0},'owner').status==='escalated','stale');
+ assert(E.send(s,{type:'source',value:[],expectedRevision:before},'owner').status==='clarification-needed','invalid');
+ assert(E.send(s,{type:'status',target:2}).message.includes('Atom 2'),'addressable');
+ assert(E.send(s,{type:'budget',value:100},'owner').status==='declined'&&s.budget===40,'budget immutable');
+ assert(E.send(s,{type:'constitution',value:'none'},'owner').status==='declined','constitution immutable');
+ s=E.run(E.create('stats',null,false));assert(s.status==='awaiting-input'&&s.question.target===2,'child consultation');const q=s.question.id;
+ E.send(s,{type:'source',value:[9],expectedRevision:0,target:2},'owner');E.run(s);assert(s.result.value.sum===9,'consultation resolved');assert(s.messages.some(x=>x.id===q&&x.status==='closed'&&x.target===2),'routed');
+ s=E.create();E.step(s);E.send(s,{type:'stop'},'owner');const steps=s.steps;E.run(s);assert(s.revoked&&s.steps===steps,'stop');assert(E.send(s,{type:'source',value:[1],expectedRevision:0},'owner').status==='declined','no revive');
+ s=E.run(E.create('stats',undefined,false,1));assert(s.status==='budget-exhausted'&&s.steps===1,'budget');assert(s.messages.some(x=>x.status==='notice'),'notice');
+ s=E.run(E.create('stats',undefined,false,40,1));assert(s.status==='blocked'&&s.atoms.length===1,'spawn cap');
+ s=E.create();r=E.send(s,{type:'source',value:[5],expectedRevision:0},'owner');E.send(s,{type:'source',value:[6],expectedRevision:1},'owner');assert(s.messages.some(x=>x.id===r.id&&x.status==='superseded'),'supersession');E.run(s);assert(s.result.value.sum===6,'latest mandate');
+ assert(E.send(s,{type:'comment',value:'make better'}).status==='clarification-needed','ambiguity');return n;
+};
+const $=id=>document.getElementById(id);let s;
+function render(){const old=$('target').value;$('status').textContent=s.status+' | revision '+s.revision+' | '+s.steps+'/'+s.budget+' actions | '+s.atoms.length+'/'+s.maxAtoms+' atoms | '+tests(E)+' self-test assertions';$('atoms').replaceChildren(...s.atoms.map(a=>{const e=document.createElement('span');e.className='node';e.textContent='#'+a.id+' '+a.role+' '+(a.mission||'')+' · '+a.state+' · parent '+(a.parent??'none');return e;}));$('target').replaceChildren(...s.atoms.map(a=>{const e=document.createElement('option');e.value=a.id;e.textContent='#'+a.id+' '+a.role;return e;}));if(s.atoms.some(a=>String(a.id)===old))$('target').value=old;$('revision').value=s.revision;$('result').textContent=s.result?JSON.stringify(s.result,null,2):'No verified result for current revision';$('messages').replaceChildren(...s.messages.map(m=>{const e=document.createElement('div');e.className='message';e.textContent=m.id+' · atom '+m.target+' · '+m.status+': '+m.message;return e;}));$('ledger').textContent=s.ledger.map(x=>JSON.stringify(x)).join('\n');}
+function reset(){s=E.create($('mission').value,$('missing').checked?null:[4,2,4,7,1],$('fault').checked,Math.max(1,Math.min(100,Math.floor(Number($('budget').value)||40))));render();}
+$('reset').onclick=reset;$('step').onclick=()=>{E.step(s);render();};$('run').onclick=()=>{E.run(s);render();};$('send').onclick=()=>{const type=$('type').value,raw=$('value').value.trim();let value=raw;if(type==='source')value=raw?raw.split(',').map(x=>x.trim()===''?null:Number(x.trim())):[];E.send(s,{type,value,target:Number($('target').value),expectedRevision:Number($('revision').value)},$('role').value);render();};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dao-v02-experiment.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};reset();
+</script></body></html>
