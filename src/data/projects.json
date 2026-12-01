@@ -55,9 +55,13 @@
       "state": "active",
       "kind": "experimental research",
       "summary": "Build and test autonomous organisations from bounded, responsibility-bearing computational atoms, drawing on established organisation theory and research on self-organising systems.",
-      "current_result": "Executable atom v0.1: local, deterministic prototype with bounded spawning, delegation, verification and corrective retry. Not yet a distributed DAO.",
-      "next": "Test the prototype and incorporate bidirectional human stakeholder engagement, persistent state and a replaceable decision policy.",
+      "current_result": "Atom v0.2: executable local stakeholder interaction laboratory. Structured questions, source and mission corrections, delegated consultation, revision checks, shutdown and feedback closure; 39 engine assertions passed. Not yet a distributed organisation.",
+      "next": "Test with human stakeholders, add persistent responsibility and an interchangeable natural-language decision interface, and compare with simpler baselines.",
       "links": [
+        {
+          "label": "Launch DAO v0.2 — stakeholder interaction",
+          "href": "/experiments/dao-atom-v02.html"
+        },
         {
           "label": "Launch interactive DAO prototype v0.1",
           "href": "/experiments/dao-atom-v01.html"
