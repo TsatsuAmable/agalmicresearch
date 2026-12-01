@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated": "2026-09-20",
+  "updated": "2026-12-01",
   "purpose": "A plain-language public map of current research, related experiments and supporting tools.",
   "direction": "Focus on a small number of questions that can produce evidence or useful capability. Keep supporting tools and speculative ideas secondary.",
   "projects": [
@@ -45,6 +45,22 @@
         {
           "label": "Cognitive Kernel protocol",
           "href": "https://github.com/TsatsuAmable/agalmicresearch/tree/main/research/cognitive_kernel"
+        }
+      ]
+    },
+    {
+      "id": "project:organisational-morphogenesis",
+      "title": "Organisational Morphogenesis",
+      "relationship": "Agalmic-owned research and engineering programme",
+      "state": "active",
+      "kind": "experimental research",
+      "summary": "Investigate whether constitutionally constrained cognitive agents can grow adaptive organisations with predictable mission outcomes, without predefined organisational structures.",
+      "current_result": "Concept paper v0.1 and gated roadmap; hypotheses untested, no operational autonomy claimed.",
+      "next": "Complete prior-art review, constitutional specification, threat model and pre-registered simulation experiment before implementation.",
+      "links": [
+        {
+          "label": "Concept paper and programme roadmap",
+          "href": "/organisational-morphogenesis/"
         }
       ]
     },
