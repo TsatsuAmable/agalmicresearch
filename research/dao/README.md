@@ -16,9 +16,28 @@ Executed embedded JavaScript in Node VM on 1 December 2026: 19/19 assertions pas
 ## Limitations
 Single-process deterministic simulation; explicit capability dependency graph and handcrafted skills; seed requests known capability; verifier is a distinct logical atom but not a security boundary. Retry is not durable learning. No real distribution, long-lived memory, novel goal inference, role transitions, human/ethical/political judgment, or unrestricted project access. No benchmark advantage claimed. Browser UI not independently tested here; engine tested in Node. No self-modification, network access, spending or live project permissions.
 
+## First-class requirement: human stakeholder engagement
+
+Every organisational atom must be addressable by a human or an authorised intermediary and capable of participating in meaningful bidirectional stakeholder interaction. It need not run a language model or expose its own chat UI: a shared adapter may translate between human language and typed events, while the atom retains responsibility for interpretation, response, action and closure. Organisational-level representation may emerge or be delegated; it must not hide accountability or prevent escalation.
+
+The capability must support inbound goals, feedback, questions, corrections, objections, approval and withdrawal; outbound progress, evidence, uncertainty, clarification requests, risks, recommendations and explanations. Stakeholders may include sponsors, users, maintainers and affected parties. Feedback is not automatically an instruction: authenticate authority for control actions, preserve input provenance, distinguish observations/preferences from mandates, and surface conflicts for adjudication. Constitution, permission and budget enforcement remain outside the decision policy.
+
+Minimum interface: stakeholder event with source, role/authority (verified separately), target, type, content, correlation ID and timestamp; acknowledgement; explicit disposition (accepted, declined, clarification needed, escalated); linked action or rationale; closure with independently checkable evidence where applicable. Use accessible language and support asynchronous and interactive delivery; notify proactively for material risks or decisions rather than sending every internal event. No assumption of a specific channel or model.
+
+Next executable acceptance scenarios:
+1. A stakeholder asks what the atom is doing and why; the response accurately reflects the ledger, uncertainty and outcome status.
+2. A stakeholder corrects an input or acceptance criterion mid-mission; authorised changes are recorded, affected results invalidated and work re-evaluated, with closure linked to the original feedback.
+3. Ambiguous or conflicting input leads to clarification or escalation, not silent reinterpretation.
+4. Unauthorised requests cannot change mandate, permissions, constitution or budget; the atom explains the boundary.
+5. A legitimate stop request halts further actions through the runtime, with an auditable acknowledgement.
+6. A delegated child can raise a stakeholder question through a shared channel; the answer reaches the responsible atom and is reflected in subsequent action.
+7. The organisation proactively reports a material failure or blocked decision and requests human input only when necessary.
+
+Measure acknowledgement and closure rates, response accuracy, response latency, human attention cost, correction effectiveness and unauthorised state changes. Start with deterministic typed feedback and a minimal human interface, then test a replaceable natural-language adapter on held-out conversations. The current v0.1 browser controls and event ledger are not evidence of this capability; it remains to be implemented and tested. Promote this requirement into the next executable iteration.
+
 ## Engineering feedback loop
 Run a mission, independently evaluate outcome, record evidence, identify failure mode or bottleneck, consult targeted prior art, propose minimal change, regression-test against simpler baselines, review and publish. Freeze tests before candidate changes and retain negative results. Runtime feedback repairs bounded work; engineering feedback improves atom policies outside the runtime under human-reviewed version control.
 
-Next: add a mission manifest with acceptance criteria, versioned event/state persistence, replaceable decision-policy interface and simple direct-execution baseline; run on held-out data and varied missions, test dependency discovery versus predefined workflow. Then add selective model-based planning, bounded role reassignment, capability-scoped isolated workers and a read-only public project pilot. Test Conway's Law by comparing logged interaction and artifact dependency graphs across matched missions. No live write permissions until explicitly scoped and approved.
+Next: implement the stakeholder interaction acceptance scenarios alongside a mission manifest with acceptance criteria, versioned event/state persistence, replaceable decision-policy interface and simple direct-execution baseline; run on held-out data and varied missions, test dependency discovery versus predefined workflow. Then add selective model-based planning, bounded role reassignment, capability-scoped isolated workers and a read-only public project pilot. Test Conway's Law by comparing logged interaction and artifact dependency graphs across matched missions. No live write permissions until explicitly scoped and approved.
 
 Public experimental route after merge and deploy: /experiments/dao-atom-v01.html. The concept paper in PR #72 is separate and should be revised to prioritise engineering and established prior art.
