@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAO atom v0.1 | Agalmic Research</title>
+<style>body{font:16px system-ui;max-width:850px;margin:32px auto;padding:0 18px;color:#172527;background:#f7faf9}h1{font-size:30px}button,select,input{font:inherit;padding:8px;margin:4px}button{cursor:pointer}section{border:1px solid #c7d6d2;border-radius:12px;padding:14px;margin:12px 0;background:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}small{color:#53635e}label{display:inline-block} .node{display:inline-block;border:1px solid #87a99b;border-radius:8px;margin:4px;padding:8px}</style>
+<h1>DAO atomic prototype v0.1</h1><p>Agalmic Research · bounded local experiment · no model, network or external tools.</p>
+<section><label>Mission <select id="mission"><option value="stats">Verified numerical summary</option><option value="unique">Verified deduplicated list</option></select></label><label><input type="checkbox" id="fault" checked>Inject a first-attempt error</label><label>Action budget <input type="number" id="budget" min="1" max="100" value="40" style="width:65px"></label><br><button id="reset">New seed</button><button id="step">Single step</button><button id="run">Run to completion</button></section>
+<section><strong id="status"></strong><p id="metrics"></p><div id="atoms"></div></section><section><strong>Verified output</strong><pre id="output"></pre></section><section><strong>Event ledger</strong><pre id="log"></pre></section><small>Single-process experimental harness. Verification and capabilities are fixed; no claim of emergent professional judgment or distributed operation.</small>
+<script>
+'use strict';
+const skills={
+  stats:{needs:['source'],run:({source})=>({count:source.length,sum:source.reduce((a,b)=>a+b,0),min:Math.min(...source),max:Math.max(...source)})},
+  unique:{needs:['source'],run:({source})=>[...new Set(source)].sort((a,b)=>a-b)},
+  'verified-stats':{needs:['source','stats'],check:({source,stats})=>stats.count===source.length&&stats.sum===source.reduce((a,b)=>a+b,0)&&stats.min===Math.min(...source)&&stats.max===Math.max(...source),candidate:'stats'},
+  'verified-unique':{needs:['source','unique'],check:({source,unique})=>unique.length===new Set(source).size&&unique.every((v,i)=>source.includes(v)&&(i===0||unique[i-1]<v)),candidate:'unique'}
+};
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function create(mission='stats',fault=true,budget=40,maxAtoms=5){
+  if(!['stats','unique'].includes(mission)||!Number.isInteger(budget)||budget<1||!Number.isInteger(maxAtoms)||maxAtoms<1)throw Error('Invalid configuration');
+  const goal='verified-'+mission;
+  return {goal,fault,budget,maxAtoms,steps:0,cursor:0,status:'running',data:{source:[4,2,4,7,1]},atoms:[{id:0,parent:null,goal,skill:null,state:'active',attempts:0}],events:[],constitution:'v0.1',revoked:false};
+}
+function emit(s,a,type,detail){s.events.push({step:s.steps,atom:a.id,type,detail});}
+function request(s,a,goal){
+  if(own(s.data,goal))return;
+  if(s.atoms.some(x=>x.goal===goal&&x.skill===goal))return;
+  if(!own(skills,goal)||s.atoms.length>=s.maxAtoms){s.status='blocked';emit(s,a,'denied',goal);return;}
+  const child={id:s.atoms.length,parent:a.id,goal,skill:goal,state:'active',attempts:0};s.atoms.push(child);emit(s,a,'spawn',{id:child.id,goal});
+}
+function act(s,a){
+  if(own(s.data,a.goal)){a.state='done';return;}
+  if(!a.skill){request(s,a,a.goal);return;}
+  const skill=skills[a.skill];
+  const missing=skill.needs.find(k=>!own(s.data,k));
+  if(missing){request(s,a,missing);return;}
+  a.attempts++;
+  if(skill.check){
+    const candidate=skill.candidate;
+    if(skill.check(s.data)){
+      s.data[a.goal]=JSON.parse(JSON.stringify(s.data[candidate]));a.state='done';emit(s,a,'verified',candidate);
+    }else{
+      delete s.data[candidate];const producer=s.atoms.find(x=>x.skill===candidate);producer.state='active';emit(s,a,'rejected',{candidate,producer:producer.id,reason:'independent check failed; retry'});
+    }
+  }else{
+    let result=skill.run(s.data);
+    if(s.fault&&a.attempts===1)result=Array.isArray(result)?result.concat(999):{...result,sum:result.sum+1};
+    s.data[a.goal]=result;a.state='done';emit(s,a,'produced',{goal:a.goal,attempt:a.attempts,value:result});
+  }
+}
+function step(s){
+  if(s.status!=='running')return s;
+  if(s.revoked){s.status='revoked';return s;}
+  if(s.steps>=s.budget){s.status='budget-exhausted';return s;}
+  const n=s.atoms.length;let a;
+  for(let i=0;i<n;i++){const x=s.atoms[s.cursor++%n];if(x.state==='active'){a=x;break;}}
+  if(!a){s.status='blocked';return s;}
+  s.steps++;act(s,a);
+  if(own(s.data,s.goal)){s.atoms[0].state='done';s.status='verified';}
+  else if(s.steps>=s.budget&&s.status==='running')s.status='budget-exhausted';
+  return s;
+}
+function run(s){while(s.status==='running')step(s);return s;}
+function selfTest(){
+  let count=0;const assert=(v,m)=>{if(!v)throw Error(m);count++;};
+  for(const mission of ['stats','unique'])for(const fault of [false,true]){
+    const s=run(create(mission,fault));assert(s.status==='verified','mission completion');assert(s.atoms.length===3,'minimal lineage');assert(s.events.filter(e=>e.type==='rejected').length===(fault?1:0),'feedback');assert(JSON.stringify(s.data[s.goal])===JSON.stringify(mission==='stats'?{count:5,sum:18,min:1,max:7}:[1,2,4,7]),'correct output');
+  }
+  const exhausted=run(create('stats',true,1));assert(exhausted.status==='budget-exhausted'&&!own(exhausted.data,exhausted.goal),'budget');
+  const denied=run(create('stats',true,40,1));assert(denied.status==='blocked'&&denied.atoms.length===1,'spawn cap');
+  const revoked=create();revoked.revoked=true;assert(run(revoked).status==='revoked'&&revoked.steps===0,'revocation');
+  return count;
+}
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);let s;
+ function render(){ $('status').textContent='Status: '+s.status;$('metrics').textContent=`Actions: ${s.steps}/${s.budget} · Atoms: ${s.atoms.length}/${s.maxAtoms} · Self-test assertions: ${selfTest()}`;$('atoms').replaceChildren(...s.atoms.map(a=>{const e=document.createElement('span');e.className='node';e.textContent=`#${a.id} ${a.skill||'seed'} | ${a.state} | parent ${a.parent??'none'}`;return e;}));$('output').textContent=own(s.data,s.goal)?JSON.stringify(s.data[s.goal],null,2):'Not independently verified';$('log').textContent=s.events.map(e=>JSON.stringify(e)).join('\n');}
+ function reset(){s=create($('mission').value,$('fault').checked,Math.max(1,Math.min(100,Math.floor(Number($('budget').value)||40))));render();}
+ $('reset').onclick=reset;$('step').onclick=()=>{step(s);render();};$('run').onclick=()=>{run(s);render();};reset();
+}
+if(typeof module!=='undefined')module.exports={create,step,run,selfTest};
+</script></html>
