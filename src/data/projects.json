@@ -50,17 +50,25 @@
     },
     {
       "id": "project:organisational-morphogenesis",
-      "title": "Organisational Morphogenesis",
+      "title": "Distributed Autonomous Organisation (DAO)",
       "relationship": "Agalmic-owned research and engineering programme",
       "state": "active",
       "kind": "experimental research",
-      "summary": "Investigate whether constitutionally constrained cognitive agents can grow adaptive organisations with predictable mission outcomes, without predefined organisational structures.",
-      "current_result": "Concept paper v0.1 and gated roadmap; hypotheses untested, no operational autonomy claimed.",
-      "next": "Complete prior-art review, constitutional specification, threat model and pre-registered simulation experiment before implementation.",
+      "summary": "Build and test autonomous organisations from bounded, responsibility-bearing computational atoms, drawing on established organisation theory and research on self-organising systems.",
+      "current_result": "Executable atom v0.1: local, deterministic prototype with bounded spawning, delegation, verification and corrective retry. Not yet a distributed DAO.",
+      "next": "Test the prototype and incorporate bidirectional human stakeholder engagement, persistent state and a replaceable decision policy.",
       "links": [
+        {
+          "label": "Launch interactive DAO prototype v0.1",
+          "href": "/experiments/dao-atom-v01.html"
+        },
         {
           "label": "Concept paper and programme roadmap",
           "href": "/organisational-morphogenesis/"
+        },
+        {
+          "label": "Experiment source and limitations",
+          "href": "https://github.com/TsatsuAmable/agalmicresearch/tree/main/research/dao"
         }
       ]
     },
