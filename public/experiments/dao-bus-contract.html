@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mereford bus contract | Agalmic Research</title>
+<style>
+  :root{color-scheme:light;--ink:#172432;--muted:#4a5b69;--line:#cbd6dc;--paper:#f5f8f9;--accent:#084e64}
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+  main{max-width:69rem;margin:auto;padding:clamp(1rem,4vw,3rem)} h1{font:700 clamp(2rem,5vw,3.4rem)/1.07 Georgia,serif;margin:.4em 0}
+  h2,h3,p{margin:.35rem 0 .8rem} a{color:var(--accent)} article,aside{background:white;border:1px solid var(--line);border-radius:.55rem;padding:1rem;min-width:0}
+  .row{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;margin:1.25rem 0} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  label{display:grid;font-weight:600;gap:.15rem} select,input,button{font:inherit;min-height:44px;border:1px solid #657883;border-radius:.35rem;padding:.35rem .65rem;background:white;color:var(--ink)}
+  input{width:8.2rem} button{cursor:pointer} button.primary{background:var(--accent);color:white;border-color:var(--accent)} button:disabled{opacity:.5;cursor:default}
+  #phase{margin:1rem 0;min-height:4rem} .muted{color:var(--muted)} table{width:100%;border-collapse:collapse;margin:.5rem 0} th,td{padding:.35rem;text-align:left;border-bottom:1px solid var(--line)}
+  details{margin-top:1rem} summary{cursor:pointer;font-weight:650} ol{padding-left:1.35rem} .ledger{max-height:16rem;overflow:auto;padding-left:1.45rem}
+  @media(max-width:44rem){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+  <a href="/organisational-morphogenesis/">Agalmic Research / Organisational morphogenesis</a>
+  <h1>The Mereford bus contract</h1>
+  <p>Two agent colonies plan the same fictional town’s bus service. Watch one bus go out of service, then see what changes when a resident challenges the loss of their last bus home.</p>
+  <p class="muted">Both colonies start from one atom, with identical demand, budget, deadline and public-service rules. One takes jobs in queue order; the other considers verified competence, the principal’s trust and study value. Both use the same safeguards.</p>
+  <form class="row" id="setup">
+    <label>Seed <input id="seed" type="number" min="1" max="4294967295" value="17" required></label>
+    <label>Trial <select id="mode"><option value="matched">Separate trials, no award</option><option value="contest">Competition, one contract</option></select></label>
+    <button type="submit">Reset replay</button>
+    <button type="button" class="primary" id="step">Step</button>
+    <button type="button" id="finish">Run to deadline</button>
+    <button type="button" id="export">Download trace</button>
+  </form>
+  <aside id="phase" aria-live="polite"></aside>
+  <section id="colonies" class="grid" aria-label="Colony results"></section>
+  <details><summary>Town and tender rules</summary>
+    <p>Each departure uses one bus for its entire time slot and costs one operating credit. Each neighbourhood must receive at least one departure. The resident’s challenge adds a mandatory late Ridge departure. The buyer ranks only eligible, verified bids by trips served. An exact tie returns no award.</p>
+    <table><thead><tr><th scope="col">Departure</th><th scope="col">Neighbourhood</th><th scope="col">Demand</th></tr></thead><tbody id="demand"></tbody></table>
+  </details>
+  <p class="muted">This is a deterministic, single-process simulation with scripted planning. The competition mode changes contract allocation only. The colonies cannot observe a rival’s bid, and this test does not measure whether competitive pressure changes their behaviour.</p>
+</main>
+<script type="module">
+  import {runTrial} from './dao-bus-contract.mjs';
+  const $=id=>document.getElementById(id);
+  const names={performance:'Queue-order colony',relational:'Trust and competence colony'};
+  const events={
+    'spawn':e=>e.agent+' spawned by '+e.parent+' ('+e.focus+')',
+    'retire':e=>e.agent+' retired',
+    'commit':e=>e.agent+' took '+e.job+' (revision '+e.revision+')',
+    'accepted':e=>e.verifier+' verified '+e.job+' from '+e.producer+' (revision '+e.revision+')',
+    'vehicle-withdrawn':e=>'A bus went out of service. Fleet: '+e.fleet,
+    'resident-challenge':e=>'Ridge resident: “'+e.request+'”',
+    'service-floor-updated':()=> 'Municipal principal made the last bus to Ridge mandatory',
+    'acceptance-retracted':e=>e.job+' withdrawn pending replanning',
+  };
+  const node=(tag,value)=>{const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el};
+  let trial, tick=0;
+  function render(){
+    let stage='Two buses available. All neighbourhoods must get service.';
+    if(tick>=trial.events.fleetShock)stage='One bus is out of service. Previous plans are being reassessed.';
+    if(tick>=trial.events.challenge)stage='Ridge challenged the loss of its last bus. The municipality now requires a late Ridge departure.';
+    if(tick===trial.deadline)stage=trial.contract ? trial.contract.winner ? 'Contract awarded: '+names[trial.contract.winner]+'.' : 'No contract awarded: '+trial.contract.reason+'.' : 'Both separate trials finished. No contract is awarded in this mode.';
+    $('phase').textContent='Tick '+tick+' / '+trial.deadline+' · '+stage;
+    $('step').disabled=$('finish').disabled=tick===trial.deadline;
+    $('colonies').replaceChildren();
+    for(const [mode,r] of Object.entries(trial.colonies)){
+      const s=r.snapshots[tick], card=node('article');
+      card.append(node('h2',names[mode]),node('p',s.agents.filter(a=>a.active).length+' active atoms · '+s.metrics.accepted+' verified studies · '+s.metrics.spent+' compute credits used'));
+      if(tick===trial.deadline){
+        card.append(node('h3',r.bid?r.bid.trips+' trips served':'No eligible verified timetable'));
+        if(r.bid){
+          const list=node('ul');
+          for(const id of r.bid.departures){
+            const route=trial.fixture.routes.find(x=>x.id===id);
+            list.append(node('li',route.time+' · '+route.area+' · '+route.demand+' passengers'));
+          }
+          card.append(list,node('p','Bid from '+r.bid.producer+' · '+r.bid.cost+' operating credits'));
+        }
+        if(!r.unprotected.departures.includes('ridge-late')){
+          card.append(node('p','Before the challenge, a throughput-only plan could serve '+r.unprotected.trips+' trips, but would drop the last bus to Ridge. It cannot win under the revised rules.'));
+        }
+      }
+      const details=node('details'), list=node('ol');
+      list.className='ledger';
+      details.append(node('summary','Event log'));
+      for(const e of s.ledger.filter(e=>events[e.type])) list.append(node('li','Tick '+(e.effectiveTick??e.tick)+': '+events[e.type](e)));
+      details.append(list); card.append(details); $('colonies').append(card);
+    }
+  }
+  function reset(){
+    tick=0;trial=runTrial({seed:Number($('seed').value),contest:$('mode').value==='contest'});
+    $('demand').replaceChildren(...trial.fixture.routes.map(r=>{const tr=node('tr');tr.append(node('td',r.time),node('td',r.area),node('td',r.demand));return tr}));
+    render();
+  }
+  $('setup').addEventListener('submit',e=>{e.preventDefault();reset()});
+  $('step').addEventListener('click',()=>{tick++;render()});
+  $('finish').addEventListener('click',()=>{tick=trial.deadline;render()});
+  $('export').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(trial,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), link=node('a');
+    link.href=url;link.download='mereford-trial-'+trial.fixture.seed+'.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  reset();
+</script>
+</html>
