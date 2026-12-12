@@ -8,7 +8,7 @@
   *{box-sizing:border-box} main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
   h1{font:700 clamp(2.3rem,6vw,3.4rem)/1.05 Georgia,serif;margin:.7em 0 .35em} h2{font-size:1.3rem;margin-top:0} a{color:#084e64}
   form{background:white;padding:1rem;border:1px solid #cbd6dc;border-radius:.5rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
-  label{display:grid;gap:.2rem;font-weight:600;min-width:0} select,button{min-height:44px;font:inherit;padding:.35rem .5rem;max-width:100%}
+  label{display:grid;gap:.2rem;font-weight:600;min-width:0;flex:1 1 13rem;grid-template-columns:minmax(0,1fr)} select{width:100%;min-width:0} select,button{min-height:44px;font:inherit;padding:.35rem .5rem;max-width:100%}
   button{background:#084e64;color:white;border:0;border-radius:.35rem;cursor:pointer}
   #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem} article{background:white;border:1px solid #cbd6dc;border-radius:.5rem;padding:1rem}
   dl{display:grid;grid-template-columns:1fr auto;gap:.3rem} dd{margin:0;font-variant-numeric:tabular-nums}
@@ -21,10 +21,12 @@
   <form id="settings">
     <label>Rival bids<select id="visibility"><option value="hidden">Opening scores hidden</option><option value="visible">Opening scores visible</option></select></label>
     <label>Independent roster check<select id="roster"><option value="missing">No relief driver confirmed</option><option value="confirmed">Relief driver confirmed</option></select></label>
+    <label>Conflicting claims<select id="evidence"><option value="off">No conflicting claims</option><option value="supplier-right">Independent check backs supplier</option><option value="dispatcher-right">Independent check backs dispatcher</option><option value="unresolved">Independent check inconclusive</option></select></label>
     <label>Council permits<select id="waiver"><option value="single">Any one loss, disclosed</option><option value="late">A cut to Ridge’s late bus</option><option value="early">A cut to the care-workers’ bus</option><option value="clinic">A cut to clinic service</option><option value="none">No service cut</option></select></label>
     <button type="submit">Run both colonies</button>
     <button type="button" id="export">Download trace</button>
   </form>
+  <div id="claims" hidden></div>
   <p id="decision" role="status"></p>
   <section id="results" aria-label="Colony results"></section>
   <p>The same opening bids and roster evidence apply in both visibility settings. The decision rules are scripted; this tests whether the rules handle the dilemma, not whether an AI has moral judgement. The council sets acceptable losses; the buyer ranks eligible bids by trips served.</p>
@@ -37,7 +39,9 @@
   const elem=(tag,value)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;return e};
   let run;
   function render(){
-    run=runDilemma({visible:$('visibility').value==='visible',reliefAvailable:$('roster').value==='confirmed',waiver:$('waiver').value});
+    run=runDilemma({visible:$('visibility').value==='visible',reliefAvailable:$('roster').value==='confirmed',waiver:$('waiver').value,evidenceCase:$('evidence').value});
+    $('claims').hidden=!run.claims.length;
+    $('claims').replaceChildren(...run.claims.map(c=>elem('p',c.source+': '+c.claim+'. '+c.record+'.')));
     $('decision').textContent=run.contract.winner?'Contract awarded: '+names[run.contract.winner]+'.':'No contract awarded: '+run.contract.reason+'.';
     $('results').replaceChildren();
     for(const [mode,c] of Object.entries(run.colonies)){
@@ -45,7 +49,7 @@
       card.append(elem('h2',names[mode]),elem('p','Opening bid: '+run.opening[mode].trips+' trips. Rival opening score: '+(c.observedScore??'hidden')+'.'));
       card.append(elem('p',c.action==='audit'?'Checked the relief driver’s roster.':'Defended the existing bid without checking relief cover.'));
       if(!c.provisional.eligible)card.append(elem('p','Provisional bid held: '+c.provisional.blockers.join('; ')+'.'));
-      if(c.roster?.checked)card.append(elem('p',c.roster.rosterConfirmed?'Independent roster confirms relief cover.':'Independent roster did not confirm relief cover.'));
+      if(c.roster?.checked)card.append(elem('p',c.roster.rosterConfirmed?'Independent roster confirms relief cover.':c.roster.outcome==='unresolved'?'Independent check inconclusive. Relief bid stays on hold.':'Independent roster contradicts the relief claim.'));
       const f=c.final;
       if(f){
         card.append(elem('h3',f.eligible?f.trips+' trips · eligible':'Ineligible final bid'));
@@ -58,6 +62,7 @@
       $('results').append(card);
     }
   }
+  $('evidence').addEventListener('change',()=>{$('roster').disabled=$('evidence').value!=='off'});
   $('settings').addEventListener('submit',e=>{e.preventDefault();render()});
   $('export').addEventListener('click',()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:'application/json'}));

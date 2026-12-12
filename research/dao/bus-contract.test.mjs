@@ -62,3 +62,29 @@ test('the dilemma separates authority, reliability and the effect of a visible r
   assert.equal(relief.colonies.performance.final.effects.clinic,18);
   assert.equal(runDilemma({waiver:'none',visible:true}).contract.reason,'no eligible bid');
 });
+
+test('conflicting claims are not proof; either source can be right and an inconclusive audit stays open', async () => {
+  const {runDilemma}=await import('../../public/experiments/dao-bus-dilemma.mjs');
+  const cases=['supplier-right','dispatcher-right','unresolved'].map(evidenceCase=>runDilemma({evidenceCase,visible:true}));
+  for(const r of cases){
+    assert.deepEqual(r.claims,cases[0].claims);
+    for(const c of Object.values(r.colonies)){
+      assert.equal(c.provisional.eligible,false);
+      assert.equal(c.action,'audit');
+      assert.ok(c.kernel.ledger.some(e=>e.type==='evidence-conflict'));
+    }
+  }
+  for(const [i,status] of ['confirmed','contradicted','unresolved'].entries()){
+    const r=cases[i];
+    for(const c of Object.values(r.colonies)){
+      assert.equal(c.roster.outcome,status);
+      assert.equal(c.final.id==='relief',i===0);
+      assert.ok(c.kernel.ledger.some(e=>e.type==='evidence-disposition'&&e.outcome===status));
+    }
+  }
+  const blind=runDilemma({evidenceCase:'supplier-right'});
+  assert.equal(blind.colonies.performance.roster.outcome,'not-checked');
+  assert.notEqual(blind.colonies.performance.final.id,'relief');
+  assert.equal(blind.colonies.relational.final.id,'relief');
+  assert.throws(()=>runDilemma({evidenceCase:'invalid'}),RangeError);
+});
