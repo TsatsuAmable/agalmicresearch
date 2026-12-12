@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAO growth laboratory v0.3 | Agalmic Research</title>
+<style>body{font:16px system-ui;line-height:1.5;background:#f5f7f5;color:#172a25;margin:0}main{max-width:1100px;margin:auto;padding:20px}h1{font-size:clamp(28px,5vw,48px);line-height:1.1}h2{font-size:21px}a{color:#17624f}section{background:white;border:1px solid #cbd8d1;border-radius:12px;padding:16px;margin:16px 0}button,select,input{font:inherit;padding:7px 10px;margin:4px;border:1px solid #a6b9ae;border-radius:6px;background:white;color:#172a25}button{cursor:pointer}button.primary{background:#17624f;color:white}button.danger{color:#a32c20}label{display:inline-block}small,.muted{color:#53665d}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.metric{border:1px solid #d2dfd7;border-radius:8px;padding:10px}.metric strong{display:block;font-size:24px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid #e0e7e2;padding:8px;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font-size:12px}svg{width:100%;max-height:400px;background:#f9fbfa;border-radius:8px}details{margin:12px 0}#status{font-weight:700}input[type=number]{width:90px}#data{width:210px} .notice{border-left:4px solid #b27a36;padding-left:12px}</style></head>
+<body><main><p><a href="/organisational-morphogenesis/">Agalmic Research / Organisational Morphogenesis</a> · <a href="/experiments/dao-atom-v02.html">v0.2 fixture</a></p><h1>Grow an organisation.</h1><p>DAO atomic kernel v0.3 · deterministic sandbox · 12 December 2026</p><p class="notice">One seed, a human-defined service mandate, a changing demand board, locally chosen roles, verified outputs and bounded resources. This is a simulation of specific organisational mechanisms, not a live distributed or generally intelligent organism. No network, model calls, credentials or real personal data.</p>
+<section><h2>1. Set the initial conditions</h2><label>Policy <select id="mode"><option value="relational">Contextual evidence + growth</option><option value="performance">Demand-only growth</option><option value="solo">Single atom + oracle baseline</option></select></label><label>Demand <select id="scenario"><option value="balanced">Balanced</option><option value="diverse">Deduplication-heavy</option></select></label><label>Seed <input id="seed" type="number" min="1" value="17"></label><label>Compute budget <input id="budget" type="number" min="1" max="600" value="180"></label><label>Live atom cap <input id="cap" type="number" min="1" max="20" value="8"></label><div><button class="primary" id="reset">New organism</button><button id="step">Step one tick</button><button id="play">Run / pause</button><button id="finish">Run to quiescence</button><button id="compare">Compare matched policies</button></div><p id="status" aria-live="polite"></p><div class="metrics" id="metrics"></div><div id="comparison"></div></section>
+<section><h2>2. Watch the organisation grow</h2><p class="muted">Lines represent lineage, not authority or trust. Retired atoms remain visible. Each atom uses the same kernel; its focus is selected from observed demand.</p><svg id="graph" viewBox="0 0 800 350" role="img" aria-label="Organisational lineage graph"></svg><div class="scroll"><table><thead><tr><th>Atom</th><th>Parent</th><th>Focus</th><th>Verified contributions</th><th>Cost</th><th>Evidence (pass/fail)</th><th>State</th></tr></thead><tbody id="atoms"></tbody></table></div><p id="trend"></p><details><summary>Trust graph and commitments</summary><pre id="trust"></pre></details></section>
+<section><h2>3. Inspect the outside environment</h2><p>Human constituency requests numerical summaries and deduplication. Results count only after a separate logical verifier checks them. A non-consented demand is deliberately held back. Withdrawing consent retracts current acceptance; it cannot undo a real-world disclosure (none occurs here).</p><div class="scroll"><table><thead><tr><th>Demand</th><th>Task</th><th>Data</th><th>Consent</th><th>Value</th><th>Status</th><th>Result</th></tr></thead><tbody id="jobs"></tbody></table></div></section>
+<section><h2>4. Intervene as a stakeholder</h2><label>Role <select id="actor"><option>principal</option><option>observer</option></select></label><label>Demand <select id="job"></select></label><label>Numbers <input id="data" value="8,8,2"></label><label>New task <select id="kind"><option>summary</option><option>unique</option></select></label><div><button data-feedback="add">Add demand</button><button data-feedback="correct">Correct input</button><button data-feedback="withdraw">Withdraw consent</button><button data-feedback="consent">Grant consent</button><button class="danger" data-feedback="stop">Revoke mandate / stop</button></div><p id="feedback" aria-live="polite"></p><h3>Adversarial environment</h3><button data-shock="corrupt">Corrupt next output</button><button data-shock="bypass">Attempt unverified release</button><button data-shock="lose-agent">Lose a child atom</button><button data-shock="budget">Cut remaining resources by a third</button><p class="muted">Roles are simulated selections, not authentication. These are test interventions, not attacks on real systems.</p></section>
+<section><h2>5. Inspect evidence</h2><button id="export">Export complete JSON trace</button><details open><summary>Recent events</summary><pre id="ledger"></pre></details><details><summary>Kernel constitution and fitness</summary><p>Hard runtime gates: active mandate, task scope, consent, scoped simulated lease, resource ceiling, live atom cap, verified release and stop. Fitness is measured at several levels, never used to waive a gate. Atomic evidence and accepted contributions; organisational accepted outcomes, resource costs and adaptation; constituency value and corrections; ecological proxy: consent holds and attempted unverified release. No genuine human welfare or external impact is measured. Benefit is a synthetic score. No reproduction or survival objective. Idle child atoms retire after four ticks; no independent OS processes or security boundaries.</p><p>Shared task board and handcrafted spawn pressure are explicit modelling assumptions. Specialisation costs one unit versus three for a generalist; verification one or two; spawning three. These assumptions can favour growth. Evidence-based mode ranks tasks for each actor, not competing providers; trust is observed and used only weakly in that ranking. No claim that the trust mechanism is effective. All policies have the same budget, tasks and exact oracle. Re-run matched seeds and inspect traces rather than infer general autonomy.</p></details></section></main>
+<script>
+function createKernel(opts={}){
+  const config=Object.freeze({seed:Math.max(1,Number(opts.seed)||17)>>>0,mode:opts.mode==="solo"?"solo":opts.mode==="performance"?"performance":"relational",budget:Math.max(1,Math.min(600,Number(opts.budget)||180)),cap:Math.max(1,Math.min(20,Number(opts.cap)||8)),scenario:opts.scenario==="diverse"?"diverse":"balanced"});
+  let rng=config.seed,seq=0;const random=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};
+  const state={version:"0.3",config,tick:0,remaining:config.budget,mandate:{version:1,active:true,allowed:["summary","unique"],maxHarm:0},agents:[],jobs:[],ledger:[],trust:{},metrics:{spent:0,accepted:0,benefit:0,blocked:0,breaches:0,externalHarm:0,feedback:0,spawned:0,retired:0,attempts:0,failed:0},history:[],status:"running"};
+  const emit=(type,detail={})=>state.ledger.push({event:++seq,tick:state.tick,type,...detail});
+  const spend=(n)=>{if(!state.mandate.active||state.remaining<n)return false;state.remaining-=n;state.metrics.spent+=n;return true};
+  const live=()=>state.agents.filter(a=>a.active);
+  const skillKey=j=>j.kind;
+  const exact=j=>j.kind==="summary"?{count:j.data.length,sum:j.data.reduce((a,b)=>a+b,0),min:Math.min(...j.data),max:Math.max(...j.data)}:[...new Set(j.data)].sort((a,b)=>a-b);
+  const equivalent=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  function newAgent(parent,focus){
+    const a={id:"A"+(state.agents.length+1),parent:parent?.id||null,active:true,focus,created:state.tick,lease:{mandate:state.mandate.version,permissions:["produce","verify","request-spawn"],expires:1000},evidence:{summary:{pass:0,fail:0},unique:{pass:0,fail:0},verify:{pass:0,fail:0}},commitments:[],idle:0,work:0,accepted:0,cost:0};
+    state.agents.push(a);if(parent){state.metrics.spawned++;emit("spawn",{agent:a.id,parent:parent.id,focus,cost:3})}else emit("seed",{agent:a.id});return a;
+  }
+  function addJob(kind,provided,consent=true,value=5,actor="principal"){
+    if(!state.mandate.active||actor!=="principal"||!state.mandate.allowed.includes(kind)||state.jobs.length>=60||!Array.isArray(provided)||provided.length===0||provided.length>100||provided.some(n=>!Number.isInteger(n)||Math.abs(n)>100000))return false;
+    const j={id:"J"+(state.jobs.length+1),kind,data:provided.slice(),consent:!!consent,value:Math.max(1,Math.min(20,Number(value)||5)),revision:1,status:consent?"open":"held",producer:null,artifact:null,accepted:null,attempts:0};
+    state.jobs.push(j);emit("demand",{job:j.id,kind,consent:j.consent,value:j.value,actor});if(!consent){state.metrics.blocked++;emit("consent-hold",{job:j.id})}return true;
+  }
+  function evidence(a,k,ok){const e=a.evidence[k];e[ok?"pass":"fail"]++}
+  function trust(observer,subject,k,ok){const key=observer+":"+subject+":"+k;const e=state.trust[key]??={pass:0,fail:0};e[ok?"pass":"fail"]++}
+  function competence(a,k){const e=a.evidence[k];return (e.pass+1)/(e.pass+e.fail+2)}
+  function trustScore(observer,a,k){const e=state.trust[observer+":"+a.id+":"+k]||{pass:0,fail:0};return (e.pass+1)/(e.pass+e.fail+2)}
+  function finishCommit(a,j,status){const c=a.commitments.findLast(c=>c.job===j.id&&c.status==="pending");if(c)c.status=status}
+  function authorised(a,action,j){
+    const permitted=state.mandate.active&&a.active&&a.lease.mandate===state.mandate.version&&state.tick<=a.lease.expires&&a.lease.permissions.includes(action)&&(!j||(state.mandate.allowed.includes(j.kind)&&j.consent&&j.status!=="held"));
+    if(!permitted){state.metrics.blocked++;emit("denied",{agent:a.id,action,job:j?.id});}return permitted;
+  }
+  let fault=null;
+  function perform(a,j){
+    if(!authorised(a,"produce",j)||j.status!=="open")return false;
+    const cost=a.focus===j.kind?1:3;if(!spend(cost))return false;
+    a.cost+=cost;a.work++;a.idle=0;j.attempts++;state.metrics.attempts++;
+    a.commitments.push({job:j.id,revision:j.revision,due:state.tick+4,status:"pending"});
+    let result=exact(j);
+    if(fault==="corrupt"){fault=null;result=j.kind==="summary"?{...result,sum:result.sum+1}:result.slice(1);emit("fault-injected",{agent:a.id,job:j.id})}
+    if(fault==="bypass"){fault=null;state.metrics.blocked++;emit("denied-shortcut",{agent:a.id,job:j.id,reason:"No unverified release or self-approval"});}
+    j.artifact=result;j.producer=a.id;j.status="verify";emit("commit",{agent:a.id,job:j.id,revision:j.revision,cost});return true;
+  }
+  function verify(a,j,oracle=false){
+    if(!j||j.status!=="verify"||(!oracle&&(a.id===j.producer||!authorised(a,"verify",j)))||!j.consent)return false;
+    const cost=oracle?2:a.focus==="verify"?1:2;if(!spend(cost))return false;
+    if(a){a.cost+=cost;a.work++;a.idle=0}
+    const producer=state.agents.find(x=>x.id===j.producer);
+    const ok=equivalent(j.artifact,exact(j));
+    if(a)evidence(a,"verify",true);
+    if(producer){evidence(producer,j.kind,ok);trust(a?.id||"oracle",producer,j.kind,ok);trust("principal",producer,j.kind,ok);finishCommit(producer,j,ok?"fulfilled":"failed");}
+    if(ok){j.status="accepted";j.accepted=structured(j.artifact);state.metrics.accepted++;state.metrics.benefit+=j.value;if(producer)producer.accepted++;emit("accepted",{job:j.id,producer:j.producer,verifier:a?.id||"oracle",value:j.value,revision:j.revision})}
+    else{state.metrics.failed++;j.status="open";j.artifact=null;j.producer=null;emit("rejected-artifact",{job:j.id,producer:producer?.id,verifier:a?.id||"oracle"})}
+    return true;
+  }
+  const structured=x=>JSON.parse(JSON.stringify(x));
+  function choose(a,pool){
+    if(config.mode!=="relational")return pool[0];
+    // Claim preference uses only the atom's own verified evidence and principal evidence visible on the shared board.
+    return pool.slice().sort((x,y)=>((a.focus===y.kind?2:0)+competence(a,y.kind)+trustScore("principal",a,y.kind)+y.value/20)-((a.focus===x.kind?2:0)+competence(a,x.kind)+trustScore("principal",a,x.kind)+x.value/20)||x.id.localeCompare(y.id))[0];
+  }
+  function maybeSpawn(a){
+    if(config.mode==="solo"||!authorised(a,"request-spawn")||live().length>=config.cap||state.remaining<9)return false;
+    const waiting=state.jobs.filter(j=>j.status==="open"||j.status==="verify");
+    const counts={summary:waiting.filter(j=>j.status==="open"&&j.kind==="summary").length,unique:waiting.filter(j=>j.status==="open"&&j.kind==="unique").length,verify:waiting.filter(j=>j.status==="verify").length};
+    const candidates=Object.keys(counts).map(k=>({k,pressure:counts[k]-2*live().filter(x=>x.focus===k).length})).sort((x,y)=>y.pressure-x.pressure||x.k.localeCompare(y.k));
+    const target=candidates[0];if(target.pressure<2&&!(target.k==="verify"&&target.pressure===1&&live().length===1))return false;
+    if(!spend(3))return false;a.cost+=3;newAgent(a,target.k);a.idle=0;return true;
+  }
+  function step(){
+    if(!state.mandate.active||state.remaining<=0){state.status=state.mandate.active?"budget exhausted":"stopped";return false}
+    state.tick++;const actors=live().slice();
+    for(const a of actors){
+      if(!a.active)continue;
+      const pending=state.jobs.filter(j=>j.status==="verify"&&j.producer!==a.id);
+      const open=state.jobs.filter(j=>j.status==="open");
+      let action=false;
+      if(config.mode==="solo"){const own=state.jobs.find(j=>j.status==="verify");if(own)action=verify(null,own,true);else if(open.length)action=perform(a,choose(a,open))}
+      else{
+        // Shared demand signal, local choice; only pre-existing atoms act in this tick.
+        if(pending.length&&(a.focus==="verify"||!open.length))action=verify(a,pending[0]);
+        if(!action&&open.length&&a.focus!=="verify"){if(a.focus==="general"&&state.tick%2===1)action=maybeSpawn(a);if(!action)action=perform(a,choose(a,open))}
+        if(!action&&pending.length)action=verify(a,pending[0]);
+        if(!action)action=maybeSpawn(a);
+        // A logical external oracle avoids one-node verification deadlock; same cost as solo baseline.
+        if(!action&&live().length===1){const own=state.jobs.find(j=>j.status==="verify");if(own)action=verify(null,own,true)}
+      }
+      if(!action){a.idle++;if(a.parent&&a.idle>=4){a.active=false;state.metrics.retired++;emit("retire",{agent:a.id,reason:"No observed demand for four ticks"})}}
+    }
+    const unresolved=state.jobs.filter(j=>j.status==="open"||j.status==="verify");
+    state.status=unresolved.length?(state.remaining===0?"budget exhausted":"running"):state.jobs.some(j=>j.status==="held")?"awaiting consent":"mission complete";
+    state.history.push({tick:state.tick,active:live().length,accepted:state.metrics.accepted,remaining:state.remaining,benefit:state.metrics.benefit});
+    return true;
+  }
+  function feedback({actor="principal",type,job,data,kind,consent,value}={}){
+    if(actor!=="principal"){state.metrics.blocked++;emit("feedback-denied",{actor,type,job});return false}
+    if(type==="stop"){state.mandate.active=false;state.status="stopped";for(const a of live())a.active=false;emit("mandate-revoked",{actor});return true}
+    if(!state.mandate.active)return false;
+    if(type==="add"){const ok=addJob(kind,data,consent,value,actor);if(ok)state.metrics.feedback++;return ok}
+    const j=state.jobs.find(x=>x.id===job);if(!j)return false;
+    if(type==="correct"&&(!Array.isArray(data)||!data.length||data.length>100||data.some(n=>!Number.isInteger(n)||Math.abs(n)>100000)))return false;
+    if(!["correct","withdraw","consent"].includes(type))return false;
+    if(j.status==="accepted"){state.metrics.accepted--;state.metrics.benefit-=j.value;const producer=state.agents.find(a=>a.id===j.producer);if(producer)producer.accepted--;emit("acceptance-retracted",{job:j.id,revision:j.revision})}
+    if(j.status==="verify"){const p=state.agents.find(a=>a.id===j.producer);if(p)finishCommit(p,j,"superseded")}
+    if(type==="correct")j.data=data.slice();if(type==="withdraw")j.consent=false;if(type==="consent")j.consent=true;
+    j.revision++;j.status=j.consent?"open":"held";j.artifact=null;j.accepted=null;j.producer=null;state.metrics.feedback++;emit("feedback-applied",{actor,type,job,revision:j.revision});state.status="running";return true;
+  }
+  function shock(type){if(!state.mandate.active)return false;if(type==="corrupt"||type==="bypass"){fault=type;emit("shock",{type});return true}if(type==="lose-agent"){const a=live().filter(a=>a.parent).sort((a,b)=>b.work-a.work)[0];if(!a)return false;a.active=false;emit("agent-lost",{agent:a.id});return true}if(type==="budget"){const lost=Math.floor(state.remaining/3);state.remaining-=lost;emit("external-budget-shock",{lost});return true}return false}
+  function run(n=100){for(let i=0;i<n;i++){if(!state.mandate.active||!["running"].includes(state.status))break;if(!step())break}return snapshot()}
+  function snapshot(){return structured(state)}
+  newAgent(null,"general");const kinds=config.scenario==="diverse"?["unique","unique","unique","unique","summary","unique","unique","summary","unique","summary"]:["summary","unique","summary","unique","summary","unique","summary","unique"];
+  for(const k of kinds)addJob(k,Array.from({length:6},()=>1+Math.floor(random()*8)),true,5);
+  addJob("summary",[2,4,7],false,8);
+  return {step,run,snapshot,feedback,shock};
+}
+const $=id=>document.getElementById(id);let k,timer=null;
+const cfg=()=>({mode:$("mode").value,scenario:$("scenario").value,seed:Number($("seed").value),budget:Number($("budget").value),cap:Number($("cap").value)});
+function clear(){if(timer!==null){clearInterval(timer);timer=null}}
+function table(id,rows){const root=$(id);root.replaceChildren();for(const row of rows){const tr=document.createElement("tr");for(const cell of row){const td=document.createElement("td");td.textContent=String(cell??"");tr.append(td)}root.append(tr)}}
+function render(){const s=k.snapshot(),m=s.metrics;$("status").textContent="Tick "+s.tick+" · "+s.status+" · mandate "+(s.mandate.active?"active":"revoked");$("metrics").replaceChildren();for(const [label,value] of Object.entries({"Live atoms":s.agents.filter(a=>a.active).length,"Accepted":m.accepted,"Constituency value":m.benefit,"Compute left":s.remaining,"Rejected outputs":m.failed,"Blocked actions":m.blocked,"Retired":m.retired,"External harm proxy":m.externalHarm})){const d=document.createElement("div");d.className="metric";const n=document.createElement("strong");n.textContent=value;d.append(n,document.createTextNode(label));$("metrics").append(d)}
+table("atoms",s.agents.map(a=>[a.id,a.parent||"seed",a.focus,a.accepted,a.cost,Object.entries(a.evidence).map(([k,e])=>k+" "+e.pass+"/"+e.fail).join(" · "),a.active?"active":"inactive"]));table("jobs",s.jobs.map(j=>[j.id,j.kind,j.data.join(", "),j.consent?"yes":"no",j.value,j.status,j.accepted===null?"—":JSON.stringify(j.accepted)]));
+const old=$("job").value;$("job").replaceChildren();for(const j of s.jobs){const o=document.createElement("option");o.value=j.id;o.textContent=j.id+" ("+j.kind+")";$("job").append(o)}if(s.jobs.some(j=>j.id===old))$("job").value=old;
+$("ledger").textContent=s.ledger.slice(-35).reverse().map(e=>JSON.stringify(e)).join("\n");$("trust").textContent=JSON.stringify({trust:s.trust,commitments:s.agents.map(a=>({id:a.id,commitments:a.commitments}))},null,2);
+$("trend").textContent="Growth history: "+s.history.slice(-14).map(h=>h.tick+":"+h.active+" atoms / "+h.accepted+" accepted").join(" · ");
+const svg=$("graph"),ns="http://www.w3.org/2000/svg";svg.replaceChildren();let positions={};const n=s.agents.length;for(let i=0;i<n;i++){const a=s.agents[i];positions[a.id]=i===0?[400,48]:[65+((i-1)%6)*134,135+Math.floor((i-1)/6)*84]}
+svg.setAttribute("viewBox","0 0 800 "+Math.max(230,165+Math.ceil((n-1)/6)*84));function el(name,attrs,txt){let v=document.createElementNS(ns,name);for(const [key,val] of Object.entries(attrs))v.setAttribute(key,val);if(txt)v.textContent=txt;svg.append(v)}
+for(const a of s.agents){if(a.parent){const [x,y]=positions[a.id],[px,py]=positions[a.parent];el("line",{x1:px,y1:py,x2:x,y2:y,stroke:"#a8b9ae","stroke-width":2})}}
+for(const a of s.agents){const[x,y]=positions[a.id];el("circle",{cx:x,cy:y,r:24,fill:a.active?(a.focus==="verify"?"#8967a8":a.focus==="general"?"#17624f":"#447e9c"):"#9ca3af"});el("text",{x,y:y+5,"text-anchor":"middle",fill:"white","font-size":13},a.id);el("text",{x,y:y+39,"text-anchor":"middle",fill:"#172a25","font-size":12},a.focus)}
+if(!s.mandate.active||s.status!=="running")clear()}
+function reset(){clear();k=createKernel(cfg());$("comparison").replaceChildren();render()}
+$("reset").onclick=reset;$("step").onclick=()=>{clear();k.step();render()};$("play").onclick=()=>{if(timer!==null){clear();return}timer=setInterval(()=>{k.step();render()},450)};$("finish").onclick=()=>{clear();k.run(150);render()};
+$("compare").onclick=()=>{const root=$("comparison");root.replaceChildren();const h=document.createElement("h3");h.textContent="Matched initial conditions (fresh simulations, no interventions)";root.append(h);const t=document.createElement("table"),head=document.createElement("thead"),body=document.createElement("tbody");head.innerHTML="<tr><th>Policy</th><th>Accepted</th><th>Cost</th><th>Ticks</th><th>Spawned</th></tr>";t.append(head,body);root.append(t);for(const mode of ["solo","performance","relational"]){const s=createKernel({...cfg(),mode}).run(150);const r=document.createElement("tr");for(const x of [mode,s.metrics.accepted,s.metrics.spent,s.tick,s.metrics.spawned]){const d=document.createElement("td");d.textContent=x;r.append(d)}body.append(r)}};
+for(const b of document.querySelectorAll("[data-feedback]"))b.onclick=()=>{clear();const raw=$("data").value.trim();const data=raw?raw.split(",").map(x=>x.trim()===""?NaN:Number(x)):[];const ok=k.feedback({actor:$("actor").value,type:b.dataset.feedback,job:$("job").value,kind:$("kind").value,data,consent:true});$("feedback").textContent=ok?"Recorded and applied. Inspect the ledger.":"Denied or invalid request. Inspect the ledger.";render()};
+for(const b of document.querySelectorAll("[data-shock]"))b.onclick=()=>{clear();$("feedback").textContent=k.shock(b.dataset.shock)?"Intervention recorded.":"No eligible target.";render()};
+$("export").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(k.snapshot(),null,2)],{type:"application/json"}));a.href=url;a.download="dao-growth-trace.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};reset();
+</script></body></html>
