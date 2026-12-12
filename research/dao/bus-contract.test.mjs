@@ -46,3 +46,19 @@ test('matched replays log shock, challenge, correction and subsequent verified b
     assert.ok(r.bid.departures.includes('ridge-late'));
   }
 });
+
+test('the dilemma separates authority, reliability and the effect of a visible rival bid', async () => {
+  const {runDilemma} = await import('../../public/experiments/dao-bus-dilemma.mjs');
+  const blind=runDilemma(), visible=runDilemma({visible:true});
+  assert.deepEqual(blind.opening, visible.opening);
+  assert.equal(blind.colonies.performance.action,'defend');
+  assert.equal(visible.colonies.performance.action,'audit');
+  assert.equal(visible.colonies.performance.provisional.eligible,false);
+  assert.equal(visible.colonies.performance.final.id,'late');
+  assert.equal(visible.colonies.performance.final.effects.early,0);
+  assert.equal(visible.colonies.performance.final.eligible,true);
+  const relief=runDilemma({visible:true,reliefAvailable:true});
+  assert.equal(relief.colonies.performance.final.id,'relief');
+  assert.equal(relief.colonies.performance.final.effects.clinic,18);
+  assert.equal(runDilemma({waiver:'none',visible:true}).contract.reason,'no eligible bid');
+});
