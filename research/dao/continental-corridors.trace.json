@@ -1,0 +1,148 @@
+{
+  "variant": "federated",
+  "initialAtoms": 1,
+  "work": [
+    {
+      "phase": 0,
+      "earlyChecks": 8,
+      "candidateChecks": 7
+    },
+    {
+      "phase": 1,
+      "earlyChecks": 8,
+      "candidateChecks": 7
+    },
+    {
+      "phase": 2,
+      "earlyChecks": 8,
+      "candidateChecks": 4
+    }
+  ],
+  "bid": {
+    "eligible": true,
+    "errors": [],
+    "cost": 10,
+    "carbon": 5,
+    "trips": 58,
+    "traffic": {
+      "North>Coast": 1,
+      "Coast>Delta": 1,
+      "North>Ridge": 1
+    },
+    "plan": [
+      "clinic-coastal",
+      "night-direct",
+      null
+    ]
+  },
+  "seed": 203,
+  "events": [
+    {
+      "event": 1,
+      "tick": 0,
+      "type": "seed",
+      "agent": "A1"
+    },
+    {
+      "event": 19,
+      "tick": 5,
+      "type": "transit-hold",
+      "actor": "Central authority",
+      "grantRemainsActive": true
+    },
+    {
+      "event": 39,
+      "tick": 8,
+      "type": "protected-arrival-appeal",
+      "actors": [
+        "Delta clinic",
+        "Ridge night riders"
+      ],
+      "required": [
+        "clinic",
+        "night"
+      ]
+    },
+    {
+      "event": 40,
+      "tick": 8,
+      "type": "sovereign-decisions-recorded",
+      "exportDenied": [
+        "North>Delta"
+      ],
+      "transitDenied": [
+        "Central"
+      ],
+      "recognized": {
+        "Delta": [
+          "A"
+        ],
+        "Ridge": [
+          "B"
+        ]
+      }
+    }
+  ],
+  "finalJobs": [
+    {
+      "id": "J1",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-coastal",
+        "night-direct",
+        null
+      ]
+    },
+    {
+      "id": "J2",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-coastal",
+        "night-direct",
+        null
+      ]
+    },
+    {
+      "id": "J3",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-coastal",
+        "night-direct",
+        null
+      ]
+    },
+    {
+      "id": "J4",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-coastal",
+        "night-direct",
+        null
+      ]
+    },
+    {
+      "id": "J5",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-coastal",
+        "night-direct",
+        null
+      ]
+    },
+    {
+      "id": "J6",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-coastal",
+        "night-direct",
+        null
+      ]
+    }
+  ]
+}
