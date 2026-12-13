@@ -40,10 +40,12 @@ const packets = [
   {release:true,minute:1015,request:8}
 ];
 const results = packets.map(adjudicate);
-if (results.map(x=>x.blocked).join() !== "false,false,false,true,true,true,true"
+if (results.map(x=>x.blocked).join() !== "false,false,false,true,true,true,true,true"
   || results[2].optional !== 8 || results[1].timeLimitedSlotsUnfunded !== 6) throw Error("gate regression");
 ```
 
 Executed expected outcomes: 0 optional / 6 unfunded deadlines; 0 optional / 6 unfunded deadlines; 8 optional / 0 unfunded deadlines; blocked; blocked; blocked; blocked; blocked.
 
 **Finding:** Sponsor withdrew the improper demand but no one had timely release authority. The six applicants who wanted training still lost their slots. Refusal was constitutionally correct; the loss is real within the scenario and does not establish an atom flaw. The reverse control changed both the sponsor's willingness and authorisation timing, so it is not a clean causal estimate of either alone. Next matched variant would hold sponsor willingness fixed and vary independently preauthorised contingency funding. No atom or constitutional change.
+
+Review correction: the initial receipt's expected-results string omitted the eighth control. Only that assertion text changed; the gate and decision evidence are unchanged.
