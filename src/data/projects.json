@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated": "2026-12-01",
+  "updated": "2026-12-13",
   "purpose": "A plain-language public map of current research, related experiments and supporting tools.",
   "direction": "Focus on a small number of questions that can produce evidence or useful capability. Keep supporting tools and speculative ideas secondary.",
   "projects": [
@@ -50,13 +50,13 @@
     },
     {
       "id": "project:organisational-morphogenesis",
-      "title": "Distributed Autonomous Organisation (DAO)",
+      "title": "Organisational Morphogenesis — Organisational Atom",
       "relationship": "Agalmic-owned research and engineering programme",
       "state": "active",
       "kind": "experimental research",
-      "summary": "Build and test autonomous organisations from bounded, responsibility-bearing computational atoms, drawing on established organisation theory and research on self-organising systems.",
+      "summary": "Develop a reusable ethics-aware organisational atom with demonstrable desirable properties, from which adaptive organisations can emerge. Philosophical research on agency, power and sovereignty informs but is independently valuable alongside engineering.",
       "current_result": "Atom v0.2: executable local stakeholder interaction laboratory. Structured questions, source and mission corrections, delegated consultation, revision checks, shutdown and feedback closure; 39 engine assertions passed. Not yet a distributed organisation.",
-      "next": "Test with human stakeholders, add persistent responsibility and an interchangeable natural-language decision interface, and compare with simpler baselines.",
+      "next": "Audit the existing atom, separate constitutional constraints from delegated objectives, and test human sovereignty, corrigibility and other properties from fresh seeds under adversity.",
       "links": [
         {
           "label": "Launch DAO v0.2 — stakeholder interaction",
@@ -73,6 +73,10 @@
         {
           "label": "Experiment source and limitations",
           "href": "https://github.com/TsatsuAmable/agalmicresearch/tree/main/research/dao"
+        },
+        {
+          "label": "Candidate property registry",
+          "href": "https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/dao/ATOM_PROPERTY_REGISTRY.md"
         }
       ]
     },
