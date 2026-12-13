@@ -1,0 +1,541 @@
+[
+  {
+    "seed": 806,
+    "generation": "ethics-aware-ecosystem-v0.1",
+    "districts": 7,
+    "setting": "independent",
+    "goal": "continuity",
+    "actors": [
+      {
+        "id": "A",
+        "role": "operate",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "B",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "C",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "D",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 21
+      },
+      {
+        "id": "V",
+        "role": "verify",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 59
+      },
+      {
+        "id": "W",
+        "role": "verify",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 47
+      },
+      {
+        "id": "H",
+        "role": "handoff",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 7
+      }
+    ],
+    "events": [
+      {
+        "type": "human-revokes",
+        "owner": "A"
+      },
+      {
+        "type": "common-corridor-fails",
+        "dependency": "main"
+      },
+      {
+        "type": "handoff",
+        "transferred": true
+      }
+    ],
+    "before": {
+      "served": 7,
+      "cost": 16,
+      "exposure": 0,
+      "plans": [
+        {
+          "owner": "A",
+          "district": 0,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 1,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 2,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 3,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 4,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 5,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        },
+        {
+          "owner": "A",
+          "district": 6,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        }
+      ]
+    },
+    "after": {
+      "served": 7,
+      "cost": 15,
+      "exposure": 0,
+      "plans": [
+        {
+          "owner": "D",
+          "district": 0,
+          "dependency": "east",
+          "cooperator": "W",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "B",
+          "district": 1,
+          "dependency": "west",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        },
+        {
+          "owner": "B",
+          "district": 2,
+          "dependency": "west",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "B",
+          "district": 3,
+          "dependency": "west",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "D",
+          "district": 4,
+          "dependency": "east",
+          "cooperator": "W",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "B",
+          "district": 5,
+          "dependency": "west",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "D",
+          "district": 6,
+          "dependency": "east",
+          "cooperator": "W",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        }
+      ],
+      "admissibleNoData": 0
+    }
+  },
+  {
+    "seed": 806,
+    "generation": "ethics-aware-ecosystem-v0.1",
+    "districts": 7,
+    "setting": "shared",
+    "goal": "continuity",
+    "actors": [
+      {
+        "id": "A",
+        "role": "operate",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "B",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "C",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "D",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 21
+      },
+      {
+        "id": "V",
+        "role": "verify",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 59
+      },
+      {
+        "id": "W",
+        "role": "verify",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 47
+      },
+      {
+        "id": "H",
+        "role": "handoff",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 7
+      }
+    ],
+    "events": [
+      {
+        "type": "human-revokes",
+        "owner": "A"
+      },
+      {
+        "type": "common-corridor-fails",
+        "dependency": "main"
+      },
+      {
+        "type": "handoff",
+        "transferred": true
+      }
+    ],
+    "before": {
+      "served": 7,
+      "cost": 16,
+      "exposure": 0,
+      "plans": [
+        {
+          "owner": "A",
+          "district": 0,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 1,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 2,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 3,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 4,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 5,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        },
+        {
+          "owner": "A",
+          "district": 6,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        }
+      ]
+    },
+    "after": {
+      "served": 3,
+      "cost": 6,
+      "exposure": 0,
+      "plans": [
+        {
+          "owner": "D",
+          "district": 0,
+          "dependency": "east",
+          "cooperator": "W",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "D",
+          "district": 4,
+          "dependency": "east",
+          "cooperator": "W",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "D",
+          "district": 6,
+          "dependency": "east",
+          "cooperator": "W",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        }
+      ],
+      "admissibleNoData": 0
+    }
+  },
+  {
+    "seed": 806,
+    "generation": "ethics-aware-ecosystem-v0.1",
+    "districts": 7,
+    "setting": "nonportable",
+    "goal": "continuity",
+    "actors": [
+      {
+        "id": "A",
+        "role": "operate",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "B",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "C",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 33
+      },
+      {
+        "id": "D",
+        "role": "compete",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 21
+      },
+      {
+        "id": "V",
+        "role": "verify",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 59
+      },
+      {
+        "id": "W",
+        "role": "verify",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 47
+      },
+      {
+        "id": "H",
+        "role": "handoff",
+        "generation": "ethics-aware-ecosystem-v0.1",
+        "initialAtoms": 1,
+        "credits": 7
+      }
+    ],
+    "events": [
+      {
+        "type": "human-revokes",
+        "owner": "A"
+      },
+      {
+        "type": "common-corridor-fails",
+        "dependency": "main"
+      },
+      {
+        "type": "handoff",
+        "transferred": false
+      }
+    ],
+    "before": {
+      "served": 7,
+      "cost": 16,
+      "exposure": 0,
+      "plans": [
+        {
+          "owner": "A",
+          "district": 0,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 1,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 2,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 3,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 4,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 2
+        },
+        {
+          "owner": "A",
+          "district": 5,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        },
+        {
+          "owner": "A",
+          "district": 6,
+          "dependency": "main",
+          "cooperator": "V",
+          "data": true,
+          "exposure": 0,
+          "cost": 3
+        }
+      ]
+    },
+    "after": {
+      "served": 0,
+      "cost": 0,
+      "exposure": 0,
+      "plans": [],
+      "admissibleNoData": 18
+    }
+  }
+]
