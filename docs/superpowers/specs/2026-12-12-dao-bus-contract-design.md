@@ -1,0 +1,7 @@
+# Bus timetable contract experiment
+
+Extend the v0.3 kernel rather than build a second colony engine. Reuse its existing policy modes, task lifecycle, verification and trace. A paper benchmark alone cannot show who did the work; a separate sandbox would confound the comparison with an engine change. Use a small scenario adapter and a separate replay page linked beside v0.3.
+
+Both colonies receive the same fictional timetable, demand, compute credit, fleet and public-service rules. The fleet loses a vehicle mid-run. A resident challenges the late-service omission through the municipal principal, which records a binding correction to the tender; old verified proposals are invalidated. The winner is the eligible, verified bid that serves the most trips by the deadline; there is no award for a tie or if neither bid qualifies. Record near misses and show the verified timetable and event traces rather than only the winner. First observe both independently with no award, then replay the same fixture as a single-contract procurement. Do not treat the award toggle as evidence of strategic behaviour: agents are scripted and cannot see or act on rival bids.
+
+Implementation: share the unchanged-default kernel module; allow an optional typed scenario (jobs and solver); add a deterministic timetable candidate generator and separate public bid validation; add tests for constraints, interventions, matched starts and award, then a browser replay. No external services, credentials, public service actions or real authority.

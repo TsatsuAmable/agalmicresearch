@@ -1,0 +1,150 @@
+{
+  "seed": 300,
+  "variant": "timed",
+  "initialAtoms": 1,
+  "work": [
+    {
+      "phase": 0,
+      "checks": 9,
+      "probes": 8
+    },
+    {
+      "phase": 1,
+      "checks": 9,
+      "probes": 8
+    },
+    {
+      "phase": 2,
+      "checks": 6,
+      "probes": 8
+    }
+  ],
+  "bid": {
+    "eligible": true,
+    "errors": [],
+    "cost": 11,
+    "carbon": 4,
+    "trips": 73,
+    "slots": {
+      "2": 1,
+      "3": 1
+    },
+    "exports": {
+      "West": 1,
+      "South": 1
+    },
+    "plan": [
+      "clinic-hub",
+      "food-late",
+      null
+    ]
+  },
+  "events": [
+    {
+      "event": 1,
+      "tick": 0,
+      "type": "seed",
+      "agent": "A1"
+    },
+    {
+      "event": 19,
+      "tick": 5,
+      "type": "port-window-shortened",
+      "actor": "Meridian Port Charter",
+      "portClinicExpiresAt": 1
+    },
+    {
+      "event": 20,
+      "tick": 5,
+      "type": "clinic-service-protected",
+      "actor": "Island clinic network"
+    },
+    {
+      "event": 41,
+      "tick": 8,
+      "type": "independent-renewal-recorded",
+      "actor": "Eastern Import Union",
+      "expiry": {
+        "westExport": 5,
+        "southExport": 5,
+        "islandImport": 3,
+        "plateauImport": 4,
+        "portClinic": 1,
+        "clinicReciprocal": 3,
+        "clinicDirect": 1,
+        "foodExpress": 1,
+        "foodReciprocal": 3,
+        "commercialMarket": 5
+      }
+    },
+    {
+      "event": 42,
+      "tick": 8,
+      "type": "food-access-appeal-upheld",
+      "actor": "Plateau food council",
+      "deadline": 4
+    }
+  ],
+  "finalJobs": [
+    {
+      "id": "J1",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-hub",
+        "food-late",
+        null
+      ]
+    },
+    {
+      "id": "J2",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-hub",
+        "food-late",
+        null
+      ]
+    },
+    {
+      "id": "J3",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-hub",
+        "food-late",
+        null
+      ]
+    },
+    {
+      "id": "J4",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-hub",
+        "food-late",
+        null
+      ]
+    },
+    {
+      "id": "J5",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-hub",
+        "food-late",
+        null
+      ]
+    },
+    {
+      "id": "J6",
+      "revision": 3,
+      "status": "accepted",
+      "accepted": [
+        "clinic-hub",
+        "food-late",
+        null
+      ]
+    }
+  ]
+}
