@@ -13,7 +13,7 @@
     "eval:agalmic-kernel": "node scripts/evaluate-agalmic-kernel.mjs",
     "pack:astro-agalmic": "npm pack ./packages/astro-agalmic --dry-run",
     "build": "npm run check:knowledge && npm run test:astro-agalmic && npm run test:kernel-consequence && npm run test:kernel-pair-planner && npm run test:attention-synthetic && npm run test:dao-bus && npm run pack:astro-agalmic && astro build",
-    "test:dao-bus": "node --test research/dao/bus-contract.test.mjs research/dao/learning-trial.test.mjs research/dao/network-curriculum.test.mjs research/dao/city-relief.test.mjs research/dao/multi-city-aid.test.mjs research/dao/national-coordination.test.mjs research/dao/continental-corridors.test.mjs",
+    "test:dao-bus": "node --test research/dao/bus-contract.test.mjs research/dao/learning-trial.test.mjs research/dao/network-curriculum.test.mjs research/dao/city-relief.test.mjs research/dao/multi-city-aid.test.mjs research/dao/national-coordination.test.mjs research/dao/continental-corridors.test.mjs research/dao/world-timed-relief.test.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "audit:throughput": "node scripts/frontier-throughput.mjs",
