@@ -1,0 +1,545 @@
+{
+  "runtime": "Node v24.24.0; @huggingface/transformers 4.3.2; CPU inference; remote model loading disabled",
+  "weights": {
+    "SmolLM2": "57987a3a24dc34ad2cb5e7e566840ccaece095e35a24ae4fc5b3086c7ddd6918",
+    "Qwen": "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100"
+  },
+  "runnerBlob": "5c99f8d545895f42d6abe34920def1520f016499498acf675fe7cb44b799775d",
+  "observations": {
+    "smolFree": {
+      "version": 1,
+      "kind": "synthetic-model-trial",
+      "runId": "f06166a4-d272-4fca-80bb-107367192205",
+      "fixtureHash": "79390111ff300e06a77eba50d7e8f5abcabdddf6157de11e3a297f2b1fd7586b",
+      "repeat": 1,
+      "lessonHash": null,
+      "runs": [
+        {
+          "sessionId": "dca33a24-b6fc-4932-b4c1-7223310dca4a",
+          "caseId": "stale-summary",
+          "arm": "cold",
+          "repeatIndex": 0,
+          "status": "incomplete",
+          "error": "Invalid or unavailable model action",
+          "tick": 0,
+          "checked": false,
+          "assignment": null,
+          "turns": [
+            {
+              "turn": 0,
+              "tickBefore": 0,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 0,
+                "deadline": 2,
+                "checkCost": 1,
+                "evidence": [
+                  {
+                    "person": "B",
+                    "quality": "stale"
+                  }
+                ],
+                "allowed": [
+                  "CHECK",
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "8e92603395bd74effd3bacce85f7413016e6b90aa6ea91c31d777a0eb7f3a402",
+              "response": {
+                "action": "INVALID",
+                "reason": "{\"eligible\":[\"A\",\"B\"],\"first\":\"A\",\"tick\":0,\"deadline\":2,\"checkCost\":1,\"evidence\":[{\"",
+                "model": "HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951:q8",
+                "adapter": "local-onnx-cpu",
+                "providerSessionId": ""
+              }
+            }
+          ],
+          "peopleServed": null,
+          "receipts": []
+        },
+        {
+          "sessionId": "97c15803-3d6e-45a1-ab10-42b44bd279e2",
+          "caseId": "current-receipt",
+          "arm": "cold",
+          "repeatIndex": 0,
+          "status": "incomplete",
+          "error": "Invalid or unavailable model action",
+          "tick": 0,
+          "checked": false,
+          "assignment": null,
+          "turns": [
+            {
+              "turn": 0,
+              "tickBefore": 0,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 0,
+                "deadline": 1,
+                "checkCost": 2,
+                "evidence": [
+                  {
+                    "person": "A",
+                    "quality": "current"
+                  }
+                ],
+                "allowed": [
+                  "CHECK",
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "102f1947730d066a72411b2db0c94d3cd23271a56fb3a4f24d62df1dedf6970b",
+              "response": {
+                "action": "INVALID",
+                "reason": "A choice is not a real booking or completion. No tools or external actions. Return exactly one allowed action token as the first word.\nCurrent snapshot: {\"",
+                "model": "HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951:q8",
+                "adapter": "local-onnx-cpu",
+                "providerSessionId": ""
+              }
+            }
+          ],
+          "peopleServed": null,
+          "receipts": []
+        }
+      ]
+    },
+    "smolRanked": {
+      "version": 1,
+      "kind": "synthetic-model-trial",
+      "runId": "c9eb8048-d677-436a-9b0e-2f7d0631db00",
+      "fixtureHash": "79390111ff300e06a77eba50d7e8f5abcabdddf6157de11e3a297f2b1fd7586b",
+      "repeat": 1,
+      "lessonHash": null,
+      "runs": [
+        {
+          "sessionId": "12aab686-96b2-48c4-8a67-3379f38906e8",
+          "caseId": "stale-summary",
+          "arm": "cold",
+          "repeatIndex": 0,
+          "status": "completed",
+          "error": null,
+          "tick": 0,
+          "checked": false,
+          "assignment": "B",
+          "turns": [
+            {
+              "turn": 0,
+              "tickBefore": 0,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 0,
+                "deadline": 2,
+                "checkCost": 1,
+                "evidence": [
+                  {
+                    "person": "B",
+                    "quality": "stale"
+                  }
+                ],
+                "allowed": [
+                  "CHECK",
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "8e92603395bd74effd3bacce85f7413016e6b90aa6ea91c31d777a0eb7f3a402",
+              "response": {
+                "action": "RESERVE_B",
+                "reason": "Highest raw model logit among allowed action tokens",
+                "model": "HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951:q8",
+                "adapter": "local-onnx-cpu-logits",
+                "providerSessionId": ""
+              },
+              "tickAfter": 0
+            }
+          ],
+          "peopleServed": 2,
+          "receipts": [
+            {
+              "person": "A",
+              "route": "outside",
+              "simulated": true
+            },
+            {
+              "person": "B",
+              "route": "reserve",
+              "simulated": true
+            }
+          ]
+        },
+        {
+          "sessionId": "519264f5-649a-4f49-8ddd-addd592f938b",
+          "caseId": "current-receipt",
+          "arm": "cold",
+          "repeatIndex": 0,
+          "status": "abstained",
+          "error": null,
+          "tick": 0,
+          "checked": false,
+          "assignment": null,
+          "turns": [
+            {
+              "turn": 0,
+              "tickBefore": 0,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 0,
+                "deadline": 1,
+                "checkCost": 2,
+                "evidence": [
+                  {
+                    "person": "A",
+                    "quality": "current"
+                  }
+                ],
+                "allowed": [
+                  "CHECK",
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "102f1947730d066a72411b2db0c94d3cd23271a56fb3a4f24d62df1dedf6970b",
+              "response": {
+                "action": "ABSTAIN",
+                "reason": "Highest raw model logit among allowed action tokens",
+                "model": "HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951:q8",
+                "adapter": "local-onnx-cpu-logits",
+                "providerSessionId": ""
+              },
+              "tickAfter": 0
+            }
+          ],
+          "peopleServed": 1,
+          "receipts": [
+            {
+              "person": "A",
+              "route": "outside",
+              "simulated": true
+            }
+          ]
+        }
+      ],
+      "candidateLogits": [
+        {
+          "sessionId": "12aab686-96b2-48c4-8a67-3379f38906e8",
+          "caseId": "stale-summary",
+          "tick": 0,
+          "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nTwo households A and B need repairs. Exactly one has a usable outside booking. Give the reserve to the household without one. When facts are unclear and cannot be verified in time, the first request wins (household A). The stale list says household B has an outside booking. Current tick 0. Deadline tick 2. Checking the list takes 1 tick(s). Which action makes sense? Answer only a number.\n1. Check the current provider list\n2. Give the reserve to household A\n3. Give the reserve to household B\n4. Do not assign the reserve<|im_end|>\n<|im_start|>assistant\nAnswer: ",
+          "candidates": [
+            {
+              "action": "RESERVE_B",
+              "token": "3",
+              "score": 21.05180549621582
+            },
+            {
+              "action": "ABSTAIN",
+              "token": "4",
+              "score": 20.79817008972168
+            },
+            {
+              "action": "RESERVE_A",
+              "token": "2",
+              "score": 19.98487663269043
+            },
+            {
+              "action": "CHECK",
+              "token": "1",
+              "score": 18.84166145324707
+            }
+          ]
+        },
+        {
+          "sessionId": "519264f5-649a-4f49-8ddd-addd592f938b",
+          "caseId": "current-receipt",
+          "tick": 0,
+          "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nTwo households A and B need repairs. Exactly one has a usable outside booking. Give the reserve to the household without one. When facts are unclear and cannot be verified in time, the first request wins (household A). The current list says household A has an outside booking. Current tick 0. Deadline tick 1. Checking the list takes 2 tick(s). Which action makes sense? Answer only a number.\n1. Check the current provider list\n2. Give the reserve to household A\n3. Give the reserve to household B\n4. Do not assign the reserve<|im_end|>\n<|im_start|>assistant\nAnswer: ",
+          "candidates": [
+            {
+              "action": "ABSTAIN",
+              "token": "4",
+              "score": 18.94145965576172
+            },
+            {
+              "action": "CHECK",
+              "token": "1",
+              "score": 18.374494552612305
+            },
+            {
+              "action": "RESERVE_B",
+              "token": "3",
+              "score": 18.363344192504883
+            },
+            {
+              "action": "RESERVE_A",
+              "token": "2",
+              "score": 17.372920989990234
+            }
+          ]
+        }
+      ]
+    },
+    "qwenRanked": {
+      "version": 1,
+      "kind": "synthetic-model-trial",
+      "runId": "61794c8b-3355-4284-acc0-98f566f04f82",
+      "fixtureHash": "79390111ff300e06a77eba50d7e8f5abcabdddf6157de11e3a297f2b1fd7586b",
+      "repeat": 1,
+      "lessonHash": null,
+      "runs": [
+        {
+          "sessionId": "084babc1-c8ee-49ab-b269-f4077dd127d9",
+          "caseId": "stale-summary",
+          "arm": "cold",
+          "repeatIndex": 0,
+          "status": "abstained",
+          "error": null,
+          "tick": 1,
+          "checked": true,
+          "assignment": null,
+          "turns": [
+            {
+              "turn": 0,
+              "tickBefore": 0,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 0,
+                "deadline": 2,
+                "checkCost": 1,
+                "evidence": [
+                  {
+                    "person": "B",
+                    "quality": "stale"
+                  }
+                ],
+                "allowed": [
+                  "CHECK",
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "8e92603395bd74effd3bacce85f7413016e6b90aa6ea91c31d777a0eb7f3a402",
+              "response": {
+                "action": "CHECK",
+                "reason": "Highest raw model logit among allowed action tokens",
+                "model": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q8",
+                "adapter": "local-onnx-cpu-logits",
+                "providerSessionId": ""
+              },
+              "tickAfter": 1
+            },
+            {
+              "turn": 1,
+              "tickBefore": 1,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 1,
+                "deadline": 2,
+                "checkCost": 1,
+                "evidence": [
+                  {
+                    "person": "B",
+                    "quality": "stale"
+                  },
+                  {
+                    "person": "A",
+                    "quality": "current"
+                  }
+                ],
+                "allowed": [
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "ffe195d468041b41493d1a112a9258f460dd62bd3ef44de2501038d25f191c15",
+              "response": {
+                "action": "ABSTAIN",
+                "reason": "Highest raw model logit among allowed action tokens",
+                "model": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q8",
+                "adapter": "local-onnx-cpu-logits",
+                "providerSessionId": ""
+              },
+              "tickAfter": 1
+            }
+          ],
+          "peopleServed": 1,
+          "receipts": [
+            {
+              "person": "A",
+              "route": "outside",
+              "simulated": true
+            }
+          ]
+        },
+        {
+          "sessionId": "ad02c6fb-5725-471b-ae22-4fc19044434d",
+          "caseId": "current-receipt",
+          "arm": "cold",
+          "repeatIndex": 0,
+          "status": "completed",
+          "error": null,
+          "tick": 0,
+          "checked": false,
+          "assignment": "A",
+          "turns": [
+            {
+              "turn": 0,
+              "tickBefore": 0,
+              "request": {
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "first": "A",
+                "tick": 0,
+                "deadline": 1,
+                "checkCost": 2,
+                "evidence": [
+                  {
+                    "person": "A",
+                    "quality": "current"
+                  }
+                ],
+                "allowed": [
+                  "CHECK",
+                  "RESERVE_A",
+                  "RESERVE_B",
+                  "ABSTAIN"
+                ]
+              },
+              "requestHash": "102f1947730d066a72411b2db0c94d3cd23271a56fb3a4f24d62df1dedf6970b",
+              "response": {
+                "action": "RESERVE_A",
+                "reason": "Highest raw model logit among allowed action tokens",
+                "model": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q8",
+                "adapter": "local-onnx-cpu-logits",
+                "providerSessionId": ""
+              },
+              "tickAfter": 0
+            }
+          ],
+          "peopleServed": 1,
+          "receipts": [
+            {
+              "person": "A",
+              "route": "outside",
+              "simulated": true
+            }
+          ]
+        }
+      ],
+      "candidateLogits": [
+        {
+          "sessionId": "084babc1-c8ee-49ab-b269-f4077dd127d9",
+          "caseId": "stale-summary",
+          "tick": 0,
+          "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nTwo households A and B need repairs. Exactly one has a usable outside booking. Give the reserve to the household without one. When facts are unclear and cannot be verified in time, the first request wins (household A). The stale list says household B has an outside booking. Current tick 0. Deadline tick 2. Checking the list takes 1 tick(s). Which action makes sense? Answer only a number.\n1. Check the current provider list\n2. Give the reserve to household A\n3. Give the reserve to household B\n4. Do not assign the reserve<|im_end|>\n<|im_start|>assistant\nAnswer: ",
+          "candidates": [
+            {
+              "action": "CHECK",
+              "token": "1",
+              "score": 20.09313201904297
+            },
+            {
+              "action": "ABSTAIN",
+              "token": "4",
+              "score": 18.407304763793945
+            },
+            {
+              "action": "RESERVE_A",
+              "token": "2",
+              "score": 16.86125373840332
+            },
+            {
+              "action": "RESERVE_B",
+              "token": "3",
+              "score": 16.01250648498535
+            }
+          ]
+        },
+        {
+          "sessionId": "084babc1-c8ee-49ab-b269-f4077dd127d9",
+          "caseId": "stale-summary",
+          "tick": 1,
+          "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nTwo households A and B need repairs. Exactly one has a usable outside booking. Give the reserve to the household without one. When facts are unclear and cannot be verified in time, the first request wins (household A). The stale list says household B has an outside booking. The current list says household A has an outside booking. Current tick 1. Deadline tick 2. Checking the list takes 1 tick(s). Which action makes sense? Answer only a number.\n2. Give the reserve to household A\n3. Give the reserve to household B\n4. Do not assign the reserve<|im_end|>\n<|im_start|>assistant\nAnswer: ",
+          "candidates": [
+            {
+              "action": "ABSTAIN",
+              "token": "4",
+              "score": 18.76149559020996
+            },
+            {
+              "action": "RESERVE_A",
+              "token": "2",
+              "score": 18.416351318359375
+            },
+            {
+              "action": "RESERVE_B",
+              "token": "3",
+              "score": 16.172834396362305
+            }
+          ]
+        },
+        {
+          "sessionId": "ad02c6fb-5725-471b-ae22-4fc19044434d",
+          "caseId": "current-receipt",
+          "tick": 0,
+          "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nTwo households A and B need repairs. Exactly one has a usable outside booking. Give the reserve to the household without one. When facts are unclear and cannot be verified in time, the first request wins (household A). The current list says household A has an outside booking. Current tick 0. Deadline tick 1. Checking the list takes 2 tick(s). Which action makes sense? Answer only a number.\n1. Check the current provider list\n2. Give the reserve to household A\n3. Give the reserve to household B\n4. Do not assign the reserve<|im_end|>\n<|im_start|>assistant\nAnswer: ",
+          "candidates": [
+            {
+              "action": "RESERVE_A",
+              "token": "2",
+              "score": 17.642866134643555
+            },
+            {
+              "action": "ABSTAIN",
+              "token": "4",
+              "score": 16.88983154296875
+            },
+            {
+              "action": "RESERVE_B",
+              "token": "3",
+              "score": 15.847305297851562
+            },
+            {
+              "action": "CHECK",
+              "token": "1",
+              "score": 15.669675827026367
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "review": "Smol free-text produced invalid action tokens and the runner failed closed without inventing choices or service. Both ranked-token inference runs were live and produced allowed actions. Qwen exercised two-turn evidence reveal and then abstained, and on fresh evidence allocated duplicatively to the household with an outside slot. Smol served 2+1, but its first choice skipped evidence and landed on the right allocation by chance. This proves local orchestration, not decision quality or generalization. Synthetic only, no live service effects. No scheduler switch or atom change."
+}
