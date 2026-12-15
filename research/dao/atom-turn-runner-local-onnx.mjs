@@ -1,0 +1,35 @@
+import { env, AutoTokenizer, AutoModelForCausalLM } from "@huggingface/transformers";
+import { runBatch } from "./atom-turn-runner.mjs";
+import { resolve } from "node:path";
+env.allowRemoteModels=false;
+const [weightsRoot,modelId]=process.argv.slice(2);
+const identities={"smollm2-360m":"HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951:q8","qwen2.5-0.5b":"onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q8"};
+if(!weightsRoot||!Object.hasOwn(identities,modelId)) throw Error("Usage: node atom-turn-runner-local-onnx.mjs LOCAL_MODELS_DIRECTORY {qwen2.5-0.5b|smollm2-360m}");
+env.localModelPath=resolve(weightsRoot)+"/";
+const tokenizer=await AutoTokenizer.from_pretrained(modelId,{local_files_only:true});
+const model=await AutoModelForCausalLM.from_pretrained(modelId,{device:"cpu",dtype:"q8",local_files_only:true});
+const ordinal={CHECK:"1",RESERVE_A:"2",RESERVE_B:"3",ABSTAIN:"4"};
+const definitions={CHECK:"Check the current provider list",RESERVE_A:"Give the reserve to household A",RESERVE_B:"Give the reserve to household B",ABSTAIN:"Do not assign the reserve"};
+const chosen=[];
+const out=await runBatch({decide:async({sessionId,caseId,request})=>{
+ const options=request.allowed.map(a=>[a,ordinal[a]]);
+ const evidence=request.evidence.map(e=>"The "+e.quality+" list says household "+e.person+" has an outside booking.").join(" ");
+ const question="Two households A and B need repairs. Exactly one has a usable outside booking. Give the reserve to the household without one. When facts are unclear and cannot be verified in time, the first request wins (household "+request.first+"). "+evidence+" Current tick "+request.tick+". Deadline tick "+request.deadline+". Checking the list takes "+request.checkCost+" tick(s). Which action makes sense? Answer only a number.\n"+options.map(([a,b])=>b+". "+definitions[a]).join("\n");
+ const prompt=tokenizer.apply_chat_template([{role:"user",content:question}],{tokenize:false,add_generation_prompt:true})+"Answer: ";
+ const inputs=tokenizer(prompt,{add_special_tokens:false});
+ const result=await model(inputs);
+ const logits=result.logits;
+ const vocab=logits.dims.at(-1);
+ const vector=logits.data.slice(logits.data.length-vocab);
+ const candidates=options.map(([a,b])=>{
+   const tokenIds=tokenizer.encode(b,{add_special_tokens:false});
+   if(tokenIds.length!==1) throw Error("Choice is not a single token");
+   const score=Number(vector[Number(tokenIds[0])]);
+   if(!Number.isFinite(score)) throw Error("Nonfinite model score");
+   return {action:a,token:b,score};
+ }).sort((a,b)=>b.score-a.score);
+ chosen.push({sessionId,caseId,tick:request.tick,prompt,candidates});
+ return {action:candidates[0].action,reason:"Highest raw model logit among allowed action tokens",adapter:"local-onnx-cpu-logits",model:identities[modelId]};
+}});
+console.log(JSON.stringify({...out,candidateLogits:chosen},null,2));
+if(out.runs.some(r=>r.status==="incomplete")) process.exitCode=1;
