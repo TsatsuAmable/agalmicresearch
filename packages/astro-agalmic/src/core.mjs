@@ -129,7 +129,7 @@ const routeFor = (dist, file) => {
   const rel = path.relative(dist, file).split(path.sep).join('/');
   if (rel === 'index.html') return '/';
   if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
-  return `/${rel.replace(/\.html$/, '/')}`;
+  return `/${rel}`;
 };
 
 const sameTitle = (left, right, mode) => {
@@ -169,7 +169,7 @@ export function buildSearchIndex({
         body,
       };
     })
-    .filter((entry) => entry.path !== '/404/');
+    .filter((entry) => entry.path !== '/404/' && entry.path !== '/404.html');
 
   const byPath = new Map(entries.map((entry) => [normalizePathname(entry.path), entry]));
   const researchKindSet = new Set(researchKinds);

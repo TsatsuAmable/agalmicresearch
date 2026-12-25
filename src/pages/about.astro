@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+import ReaderResponse from '../components/ReaderResponse.astro';
+
 const deeper = [
   {
     title: 'Explore the research record',
@@ -35,21 +37,33 @@ const deeper = [
   <header class="page-head">
     <div class="shell">
       <p class="eyebrow">About</p>
-      <h1>Research into what abundance makes possible, and what it makes scarce.</h1>
-      <p class="lede">Agalmic Research is an independent, open research effort focused on a simple problem: producing more information and more ideas is becoming easier, but turning them into understanding, good decisions and useful capability is still hard.</p>
+      <h1>One researcher working with AI</h1>
+      <p class="lede">Agalmic Research is an independent lab studying how abundant machine intelligence changes what people can do, what they understand and how much power they retain.</p>
     </div>
   </header>
-
   <section class="section">
     <div class="shell split">
       <div>
-        <p class="eyebrow">The idea</p>
-        <h2>Abundance changes the bottleneck.</h2>
+        <p class="eyebrow">Responsibility</p>
+        <h2>Who answers for the work?</h2>
       </div>
       <div class="prose">
-        <p class="large">When one thing becomes cheap, something else often becomes the limiting factor.</p>
-        <p>AI can make writing, searching, coding and idea generation dramatically cheaper. That can make attention, judgment, validation, expertise, trust, energy or implementation more important than before.</p>
-        <p>Agalmic Research studies those shifts and looks for ways to turn new abundance into practical gains rather than simply producing more output.</p>
+        <p>The human researcher sets the goals, decides what to stand behind and takes responsibility for corrections. AI systems help search for prior work, write code, analyse evidence and challenge arguments.</p>
+        <p>That arrangement is part of the research. A machine can draft an argument faster than a person can verify it. When we found earlier scholarship on who deserves credit for a discovery, we <a href="/publications/authorial-capacity-constraint/">withdrew our suggestion of originality</a>.</p>
+        <p><a href="/method/">How we work</a> · <a href="/results/#use">Evidence of use</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Human sovereignty</p>
+        <h2>People must be able to change their minds.</h2>
+      </div>
+      <div class="prose">
+        <p>We want automated organisations to increase the power of the people they serve. People need practical ways to question decisions, withdraw permission, replace an operator and keep essential services running.</p>
+        <p>Imagine a community that can dismiss its provider on paper but loses access to its own records if it does. We would count that dependence as a cost, even if the service got faster.</p>
+        <a href="/organisational-morphogenesis/">See what we can test today →</a>
       </div>
     </div>
   </section>
@@ -78,7 +92,7 @@ const deeper = [
         <span class="section-number">Under the hood</span>
         <div class="section-copy">
           <h2>For readers who want more detail.</h2>
-          <p>The deeper research machinery is still public, but it is secondary to the ideas and results.</p>
+          <p>Follow an idea back to its sources, earlier versions and corrections.</p>
         </div>
       </div>
       <div class="about-grid">
@@ -101,7 +115,7 @@ const deeper = [
       </div>
       <div class="prose">
         <p>The website source, research records, literature reviews and supporting code are public where privacy, security or other legitimate constraints do not require otherwise.</p>
-        <p>Reusable tools should be easy for others to take and adapt. The site's <strong>astro-agalmic</strong> integration is published under the 0BSD licence.</p>
+        <p>Reusable tools should be easy for others to take and adapt. We make the source for our <strong>astro-agalmic</strong> search tool available under the 0BSD licence.</p>
         <div class="actions">
           <a class="button secondary" href="https://github.com/TsatsuAmable/agalmicresearch">GitHub source ↗</a>
           <a class="button secondary" href="/tools/astro-agalmic/">astro-agalmic</a>
@@ -109,4 +123,5 @@ const deeper = [
       </div>
     </div>
   </section>
+  <ReaderResponse />
 </Layout>

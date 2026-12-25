@@ -82,3 +82,19 @@ test('builds full-text search and detects substantive title drift', () => {
   drifted.objects[0].title = 'Entirely Different';
   assert.throws(() => buildSearchIndex({ dir: dist, registry: drifted }), /differs from rendered title/);
 });
+
+test('keeps standalone filenames, directory indexes and exclusions in the search index', (t) => {
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'agalmic-routes-'));
+  t.after(() => fs.rmSync(dist, { recursive: true, force: true }));
+  const files = ['index.html', 'research/index.html', 'experiments/dao-bus-contract.html',
+    'experiments/dao-bus-dilemma.html', '404.html', '404/index.html'];
+  for (const file of files) {
+    const target = path.join(dist, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, '<title>Page</title><main>Page text</main>');
+  }
+  const { entries } = buildSearchIndex({ dir: dist, registry: [] });
+  assert.deepEqual(entries.map(e => e.path).sort(), [
+    '/', '/experiments/dao-bus-contract.html', '/experiments/dao-bus-dilemma.html', '/research/'
+  ]);
+});

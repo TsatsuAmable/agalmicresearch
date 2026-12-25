@@ -1,0 +1,31 @@
+---
+const issue = new URL('https://github.com/TsatsuAmable/agalmicresearch/issues/new');
+issue.searchParams.set('title', 'Research feedback — ');
+issue.searchParams.set('body', [
+  'Which page, finding or experiment did you use?',
+  'What did you change or challenge?',
+  'What happened? Include a public reference or steps to reproduce if possible.',
+].join('\n\n'));
+---
+<aside class="reader-response">
+  <div class="shell">
+    <div>
+      <p class="eyebrow">Reader feedback</p>
+      <h2>Did this change a decision?</h2>
+      <p>Tell us what you tried, what happened or where our reasoning failed. A failed attempt to reproduce a result helps too.</p>
+    </div>
+    <div>
+      <a class="button" href={issue.href}>Share feedback on GitHub ↗</a>
+      <small>GitHub account required. Reports are public. Leave out personal or confidential information.</small>
+    </div>
+  </div>
+</aside>
+<style>
+  .reader-response { border-top: 1px solid var(--line); background: var(--paper-2); }
+  .shell { display: grid; grid-template-columns: 1.7fr 1fr; align-items: center; gap: 3rem; padding-block: clamp(2rem, 5vw, 4rem); }
+  .eyebrow { margin-bottom: .55rem; }
+  h2 { font: 500 clamp(1.9rem, 3.5vw, 2.85rem)/1.1 var(--serif); }
+  p:last-child { margin: .7rem 0 0; max-width: 58ch; }
+  small { display: block; margin-top: .65rem; color: #505048; font-size: .82rem; max-width: 42ch; }
+  @media(max-width: 760px) { .shell { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

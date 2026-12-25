@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+import CapabilityCheck from '../components/CapabilityCheck.astro';
+import ReaderResponse from '../components/ReaderResponse.astro';
+
 const domains = [
   {
     n: '01',
@@ -32,40 +35,27 @@ const domains = [
   },
 ];
 
-const steps = [
-  ['Find the real bottleneck', 'Ask what is actually preventing better work or better understanding.'],
-  ['Use the abundance', 'Apply AI, existing knowledge, software, data or other available resources to that bottleneck.'],
-  ['Do real work', 'Test the idea inside work that already matters rather than creating artificial exercises where possible.'],
-  ['Check what remains', 'Reduce the assistance and see whether understanding, judgment or performance has actually improved.'],
-];
 ---
 <Layout
   title="Practice"
-  description="Agalmic Research experiments with whether AI can increase durable human capability, not just make output faster."
+  description="Try three questions to see what you can explain, check and adapt after working with AI."
 >
   <header class="page-head">
     <div class="shell">
-      <p class="eyebrow">Practice</p>
-      <h1>Can AI make people more capable, not just more productive?</h1>
-      <p class="lede">This part of Agalmic Research uses real work as a testbed. The question is simple: when AI makes a task easier, does the person become better able to understand, judge and perform that work, or merely better able to produce an answer with help?</p>
+      <p class="eyebrow">Personal capability</p>
+      <h1>What did you learn with AI?</h1>
+      <p class="lede">Finishing a task quickly tells you little about how well you could do it again. Here is a way to check.</p>
     </div>
   </header>
-
-  <section class="section">
-    <div class="shell thesis">
-      <p class="eyebrow">The distinction</p>
-      <blockquote>Faster output is not the same thing as stronger capability.</blockquote>
-      <p>If the goal is learning or judgment, the useful test is what remains after some of the assistance is removed. Can the person explain the result, spot errors, make a decision, solve a related problem or rebuild the important part?</p>
-    </div>
-  </section>
+  <CapabilityCheck />
 
   <section class="section">
     <div class="shell">
       <div class="section-head">
         <span class="section-number">Current areas</span>
         <div class="section-copy">
-          <h2>Where we are testing this idea.</h2>
-          <p>The experiments are attached to work that already matters rather than treated as a generic self-improvement programme.</p>
+          <h2>Where to try it</h2>
+          <p>Choose a task where you can check your answer against evidence.</p>
         </div>
       </div>
       <div class="grid">
@@ -73,9 +63,9 @@ const steps = [
           <article class="card">
             <span class="card-kicker">{item.n}</span>
             <h3>{item.title}</h3>
-            <p><strong>The problem:</strong> {item.problem}</p>
-            <p><strong>How we test it:</strong> {item.test}</p>
-            <p><strong>A useful sign:</strong> {item.signal}</p>
+            <p>{item.problem}</p>
+            <p>{item.test}</p>
+            <p><em>{item.signal}</em></p>
           </article>
         ))}
       </div>
@@ -99,51 +89,15 @@ const steps = [
   <section class="section">
     <div class="shell split">
       <div>
-        <p class="eyebrow">Current experiment</p>
-        <h2>Does the Cognitive Kernel improve real work?</h2>
+        <p class="eyebrow">Research protocol</p>
+        <h2>Does AI guidance improve real work?</h2>
       </div>
       <div class="prose">
-        <p>The next experiment compares matched real tasks with and without the current Cognitive Kernel guidance.</p>
-        <p>It looks at practical outcomes such as human time, whether the work is actually completed, later rework, mistakes and whether the person can still explain or defend the important decisions.</p>
-        <p class="large">The point is to measure consequences, not whether a prompt sounds sensible.</p>
-        <p><a href="/projects/">See the current project state →</a></p>
+        <p>Our proposed study compares similar tasks with and without a set of instructions for the AI assistant. We call those instructions the Cognitive Kernel.</p>
+        <p>We plan to compare time, mistakes, rework and what the person can still explain. The self-check above is for personal practice. It contributes no data to this study.</p>
+        <a href="/projects/#personal-capability-practice">See the project and protocol →</a>
       </div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-number">A simple loop</span>
-        <div class="section-copy">
-          <h2>How the practice works.</h2>
-          <p>This is a working method, not a claim that the method has already been proven generally.</p>
-        </div>
-      </div>
-      <div class="index-list">
-        {steps.map(([title, copy], i) => (
-          <article class="index-item">
-            <span class="index-meta">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
-      <div>
-        <p class="eyebrow">When something works</p>
-        <h2>Turn useful lessons into things others can use.</h2>
-      </div>
-      <div class="prose">
-        <p>A successful experiment might produce a better way of working, a reusable tool, a research result, a teaching method or simply stronger human capability.</p>
-        <p>Not every useful outcome needs a new theory or publication. The important question is whether something worthwhile became easier to understand or do.</p>
-      </div>
-    </div>
-  </section>
+  <ReaderResponse />
 </Layout>

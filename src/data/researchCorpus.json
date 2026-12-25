@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated": "2026-09-20",
+  "updated": "2026-12-25",
   "purpose": "Track Agalmic Research investigations from prior-art screening through analysis to publication, narrowing, handoff or retirement so serious research does not disappear into an idle queue.",
   "status_vocabulary": [
     "screening",
@@ -157,23 +157,23 @@
       "id": "AR-2026-005",
       "title": "Attention Allocation Track A v0.2: multi-cohort source feasibility",
       "question": "Can enough selection-neutral historical candidate state be reconstructed across ICLR cohorts to support at least 4,600 exact-outcome-observable candidates before downstream outcomes are opened?",
-      "status": "blocked-external",
-      "terminal": false,
+      "status": "retired",
+      "terminal": true,
       "prior_art_outcome": "Historical-version reconstruction and bibliographic observability are treated as measurement problems rather than assumed properties of current public records.",
-      "adversarial_outcome": "Verified/pre-review 2018–2020 sources plus an optimistic perfect 2017 upper bound yield only 4,502 candidates before identity attrition. The convenient ICLR 2021 reviewed-version field is perfectly historical-decision-linked and is disqualified.",
+      "adversarial_outcome": "The initial 2017–2020 upper bound was 4,502 candidates before identity checks. The ICLR 2021 reviewed-version field was linked to historical decisions and disqualified. The final calculation excluded 2017 and allowed for up to 487 alternative 2021 records, giving an upper bound of 4,547.",
       "design": "Metadata-only multi-cohort source audit with pinned historical snapshots, temporal provenance checks and a source-feasibility stop before bulk content or citation acquisition.",
       "source_data": [
         "Pinned ICLR 2018 and 2019 pre-review Git snapshots",
         "Frozen ICLR 2020 T0 cohort",
         "ICLR 2017–2021 metadata frame"
       ],
-      "result_summary": "SOURCE_FEASIBILITY_INADEQUATE_NEUTRAL_COHORT_REQUIRED. Bulk historical-text acquisition remains off until a neutral additional cohort is recovered.",
+      "result_summary": "After the archive checks, the upper bound was 4,547 eligible candidates against a minimum of 4,600. Citation outcomes stayed sealed.",
       "cost": {
         "human_curator_time": "not fully measured",
         "machine_compute_or_api": "metadata-only audit",
         "paid_data_or_software": "none",
-        "external_expert_time": "OpenReview support request pending",
-        "cost_status": "prospective low-cost source recovery"
+        "external_expert_time": "OpenReview confirmed archive limits. Support time was not measured.",
+        "cost_status": "partial cost capture"
       },
       "scarcity_transition": {
         "initial_scarcity": "sample size",
@@ -181,11 +181,11 @@
         "next_scarcity": "selection-neutral historical state",
         "residual_human_role": "decide source admissibility and preserve temporal/selection boundaries"
       },
-      "disposition": "continue source recovery only; no bulk PDF or citation acquisition while gate is closed",
-      "next_action": "Recover a neutral ICLR 2021 deadline/pre-review state or preregister an additional comparable cohort, then rerun source and precision gates.",
+      "disposition": "Stopped before examining outcomes. A successor would need a new design.",
+      "next_action": null,
       "links": [
-        "/results/",
-        "/projects/",
+        "/results/#citation-study",
+        "https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/TRACK_A_V02_TERMINAL_RESULT.md",
         "https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/TRACK_A_V02_SOURCE_FEASIBILITY_RESULT.md"
       ]
     },

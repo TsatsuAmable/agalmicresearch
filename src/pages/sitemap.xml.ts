@@ -5,6 +5,7 @@ export const prerender = true;
 
 const site = 'https://agalmicresearch.org';
 const staticRoutes = [
+  '/experiments/dao-bus-contract.html', '/experiments/dao-bus-dilemma.html', '/experiments/dao-growth-v03.html',
   '/', '/explore/', '/search/', '/projects/', '/publications/', '/frontier/', '/handoff/', '/results/', '/about/',
   '/research/', '/method/', '/ai/', '/corpus/', '/notes/', '/drafts/', '/drafts/handoff-triage-formalism/', '/lineage/', '/provenance/', '/principles/',
   '/manifesto/', '/memory-palace-protocol/', '/history/', '/tools/astro-agalmic/',

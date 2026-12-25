@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated": "2026-12-12",
+  "updated": "2026-12-25",
   "purpose": "A public semantic index for navigating Agalmic Research at multiple levels of abstraction without equating visibility with commitment.",
   "layers": [
     "orientation",
@@ -70,11 +70,12 @@
         "cognitive-abundance",
         "observability"
       ],
-      "status": "Active empirical programme · simple boundary rule validated retrospectively",
-      "summary": "Study how scarce expert review should be allocated without treating acceptance as ground truth. Historical citation Track A stopped outcome-blind; review hold-outs now show that objective-specific simple rules can outperform more elaborate routing ideas.",
-      "direction": "Validate the fixed near-boundary rule under sequential review state and per-stratum preservation requirements before considering deployment or learned routing.",
-      "href": "/projects/",
+      "status": "Retrospective simulation",
+      "summary": "When expert time is limited, can two scores tell us where a third would change the recommendation?",
+      "direction": "Reproduce the result using the original review identifiers and test the rule against simpler alternatives. It is too early to recommend a staffing change.",
+      "href": "/projects/#attention-allocation",
       "related": [
+        "evidence:third-review",
         "evidence:attention-v01-abstain",
         "evidence:attention-v02-source-gate",
         "direction:expert-attention"
@@ -95,14 +96,39 @@
         "human-ai",
         "transfer"
       ],
-      "status": "Active practice",
-      "summary": "Test whether AI assistance can improve learning and performance in real work while leaving the human able to understand and defend the result.",
-      "direction": "Run the frozen Cognitive Kernel pilot on matched real-world tasks before adding more intervention machinery.",
+      "status": "Practice exercise",
+      "summary": "Can AI help people build the skill to explain, check and adapt their own work?",
+      "direction": "Compare similar tasks with and without guidance. Check how much rework each requires and what the person can still explain unaided.",
       "href": "/practice/",
       "related": [
         "orientation:meta-aim",
         "method:possibility-portfolio"
       ]
+    },
+    {
+      "id": "direction:organisational-morphogenesis",
+      "title": "Organisational Morphogenesis — Organisational Atom",
+      "kind": "research-programme",
+      "layer": "direction",
+      "commitment": "active",
+      "meaningful": true,
+      "topics": [
+        "organisation",
+        "human-agency",
+        "sovereignty",
+        "accountability",
+        "simulation",
+        "delegation"
+      ],
+      "href": "/organisational-morphogenesis/",
+      "related": [
+        "object:om-relational-power",
+        "object:om-trust-competence-fitness",
+        "object:om-human-constituency-ecology"
+      ],
+      "summary": "We are building a small software agent that can delegate work and form a team. Can people still change its instructions, correct a mistake or shut it down as the team grows?",
+      "direction": "Test whether a replacement can take over without disrupting services or forcing people to rely on the original operator.",
+      "status": "Working prototypes"
     },
     {
       "id": "direction:effective-adjacent-possible",
@@ -251,8 +277,8 @@
       "title": "Nemosyne / Moneta testbed",
       "kind": "possibility",
       "layer": "direction",
-      "commitment": "active",
-      "meaningful": true,
+      "commitment": "supporting",
+      "meaningful": false,
       "topics": [
         "representation",
         "nemosyne",
@@ -260,10 +286,10 @@
         "recognition",
         "visual-analytics"
       ],
-      "status": "Related experiment",
+      "status": "Independent related project",
       "summary": "Use the independent Nemosyne project for measurable experiments on representation, verification and discovery without absorbing its product roadmap into Agalmic Research.",
       "direction": "Run only experiments where the intervention and outcome can be observed and measured, while keeping ownership separate.",
-      "href": "/projects/",
+      "href": "/projects/#nemosyne",
       "related": [
         "direction:attention-allocation",
         "direction:personal-capability-practice"
@@ -340,12 +366,34 @@
       ]
     },
     {
+      "id": "evidence:third-review",
+      "title": "Which papers need another reviewer?",
+      "kind": "benchmark",
+      "layer": "evidence",
+      "commitment": "supporting",
+      "meaningful": true,
+      "topics": [
+        "attention",
+        "peer-review",
+        "selection",
+        "simulation"
+      ],
+      "status": "Retrospective simulation · independent reproduction pending",
+      "summary": "Prioritising close calls caught at least 95% of midpoint crossings across years combined, with a median 45% fewer simulated third reviews. Some years fell below that target.",
+      "direction": "Reproduce the result using the original review identifiers and test the rule against simpler alternatives. It is too early to recommend a staffing change.",
+      "href": "/results/#third-review",
+      "related": [
+        "direction:attention-allocation",
+        "direction:expert-attention"
+      ]
+    },
+    {
       "id": "evidence:attention-v01-abstain",
       "title": "Track A v0.1 pre-outcome feasibility result",
       "kind": "negative-result",
       "layer": "evidence",
       "commitment": "supporting",
-      "meaningful": true,
+      "meaningful": false,
       "topics": [
         "attention",
         "selection",
@@ -356,7 +404,7 @@
       "status": "ABSTAIN_PRE_OUTCOME · citation outcome sealed",
       "summary": "The 1,815-candidate ICLR 2020 design passed technical and lineage gates but none of five primary contrasts could resolve the preregistered five-percentage-point effect, so the system stopped before citation outcomes were queried.",
       "direction": "Use the negative feasibility result to size a genuinely prospective successor rather than weakening the original gate.",
-      "href": "/results/",
+      "href": "/results/#citation-study",
       "related": [
         "direction:attention-allocation",
         "evidence:attention-v02-source-gate"
@@ -364,7 +412,7 @@
     },
     {
       "id": "evidence:attention-v02-source-gate",
-      "title": "Track A v0.2 source-feasibility result",
+      "title": "Why we stopped the citation study",
       "kind": "feasibility-result",
       "layer": "evidence",
       "commitment": "supporting",
@@ -375,10 +423,10 @@
         "selection-bias",
         "source-feasibility"
       ],
-      "status": "Source gate closed · neutral cohort required",
-      "summary": "Verified neutral/pre-review 2018–2020 sources plus an optimistic perfect 2017 upper bound reach only 4,502 candidates, below the 4,600 exact-observable target; the convenient ICLR 2021 reviewed-version route is perfectly selection-linked and inadmissible.",
-      "direction": "Recover a selection-neutral additional cohort before another bulk acquisition campaign.",
-      "href": "/results/",
+      "status": "Track A v0.2 closed before citation counts were examined",
+      "summary": "The largest eligible sample under this design was 4,547 papers, below the pre-set minimum of 4,600.",
+      "direction": "Any future attempt needs a new design. We kept citation outcomes sealed.",
+      "href": "/results/#citation-study",
       "related": [
         "direction:attention-allocation",
         "evidence:attention-v01-abstain"

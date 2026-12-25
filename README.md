@@ -1,30 +1,24 @@
 # Agalmic Research
 
-**Agalmic Research** is an open practice of disciplined inquiry and building that asks how available abundance can be converted into durable capability by identifying and relaxing real constraints.
+[Agalmic Research](https://agalmicresearch.org/) is an independent lab run by one researcher working with AI. We study how abundant machine intelligence changes work, judgement and power. We want people to retain the ability to understand, challenge and stop automated decisions.
 
-Current compact form:
+## Current work
+
+- **Organisational morphogenesis.** We are testing how small software agents form teams and whether the people they serve can still change the rules. [Try the bus dilemma](https://agalmicresearch.org/experiments/dao-bus-dilemma.html).
+- **Attention allocation.** We tested when a third reviewer’s score could move a paper across the midpoint of the scale. [See what the simulation missed](https://agalmicresearch.org/results/#third-review). A separate citation study stopped before we examined the outcomes.
+- **Personal capability.** We ask which skills remain after AI help is withdrawn. [Try the three-question exercise](https://agalmicresearch.org/practice/#self-check).
+
+[Nemosyne / Moneta](https://nemosyne.world/) is an independent related project. We can use it to test how different representations help people notice and check patterns.
+
+The [project list](src/data/projects.json) supplies the public [Projects](https://agalmicresearch.org/projects/), Explore and Frontier pages. The [reader study plan](docs/READER_USE.md) explains how we distinguish understanding from evidence of independent use.
+
+## How we work
 
 > **Use abundance to expand capability. Begin with the constraint in front of you.**
 
-And a second operating maxim:
-
 > **Seek contribution before novelty. Seek novelty only where contribution requires discovery.**
 
-The programme now begins inwardly. It uses the practitioner's real work as the first testbed: identify what is actually limiting useful action, inherit the best existing knowledge and tools, apply abundant resources such as machine cognition against that constraint, and test whether understanding, judgment, skill or practical capacity increased durably.
-
-Live site: **https://agalmicresearch.org**
-
-## Current direction
-
-The programme now runs a deliberately small project set:
-
-- **Attention Allocation Under Cognitive Abundance** is the flagship empirical programme. Track A v0.1 ended in a real `ABSTAIN_PRE_OUTCOME` result before citation outcomes were opened; v0.2 is currently gated on recovering selection-neutral historical state at sufficient scale.
-- **Personal Capability Practice** is the owned inward laboratory. Scholarliness, software engineering and engineering leadership are application domains inside it rather than separate projects. The Cognitive Kernel is an intervention under test, not a product category.
-- **Nemosyne / Moneta** is an independent related project and bounded experimental testbed. Agalmic Research may study or contribute methods around representation, verification attention and discovery workflow without owning Nemosyne's roadmap.
-
-Supporting infrastructure such as Frontier Throughput, provenance machinery and research-completion tooling should receive substantial work only when an active experiment demonstrates that the machinery is itself the binding constraint.
-
-See **[/projects](https://agalmicresearch.org/projects/)** for the live project map and `docs/AGALMIC_DIRECTION_REVIEW_2026-09-20.md` for the current direction review.
+We start with a real constraint, look for existing knowledge and tools, then test whether using AI improved understanding, judgement, skill or practical capacity over time.
 
 ## Current applications
 
