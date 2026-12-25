@@ -1,0 +1,46 @@
+---
+import data from '../data/projects.json';
+const projects = data.projects.filter(project => project.state === 'active');
+const date = new Date(data.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const { detailed = false } = Astro.props;
+---
+<section class="shell work">
+  <div class="heading">
+    <h2>Current projects</h2>
+    <span>Updated <time datetime={data.updated}>{date}</time></span>
+  </div>
+  {projects.map(project => (
+    <article id={project.id.split(':')[1]}>
+      <div>
+        <p class="eyebrow">{project.status}</p>
+        <h3>{project.question}</h3>
+        {detailed && <p class="muted">{project.title}</p>}
+      </div>
+      <div>
+        <p>{project.summary}</p>
+        {detailed && <>
+          <p>{project.current_result}</p>
+          <p><strong>Next step</strong> — {project.next}</p>
+        </>}
+        <div class="project-links">
+          {project.links.slice(0, detailed ? project.links.length : 1).map(link => (
+            <a href={link.href}>{link.label}{link.href.startsWith('https:') && ' ↗'}</a>
+          ))}
+          {!detailed && <a href={'/projects/#' + project.id.split(':')[1]}>Project details</a>}
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+<style>
+  .heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: baseline; padding-bottom: 1.1rem; }
+  .heading span, .muted { font-size: .91rem; color: var(--muted); }
+  h2 { font-size: 1.6rem; }
+  .work { padding-bottom: 3rem; }
+  article { display: grid; grid-template-columns: 1fr 1.55fr; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(1.75rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+  h3 { font: 500 clamp(1.65rem, 3vw, 2.3rem)/1.1 var(--serif); }
+  p { margin: 0 0 .95rem; }
+  .muted { margin: .75rem 0 0; }
+  .project-links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; color: var(--accent); font-size: .92rem; font-weight: 600; }
+  @media(max-width:760px) { article { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } }
+</style>

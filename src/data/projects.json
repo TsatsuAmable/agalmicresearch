@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "updated": "2026-12-13",
+  "updated": "2026-12-25",
   "purpose": "A plain-language public map of current research, related experiments and supporting tools.",
   "direction": "Focus on a small number of questions that can produce evidence or useful capability. Keep supporting tools and speculative ideas secondary.",
   "projects": [
@@ -10,10 +10,22 @@
       "relationship": "Agalmic-owned flagship empirical programme",
       "state": "active",
       "kind": "empirical research",
-      "summary": "Study how limited human evaluation should be used when AI can produce more candidates than people can review.",
-      "current_result": "Track A v0.2 ended outcome-blind because admissible historical sources could not meet its frozen precision floor. In a separate review-value benchmark, disagreement was only a weak general signal, while a fixed near-boundary rule preserved 95% of pooled recommendation-side changes across fresh hold-outs with a median 45% reduction in simulated third-review work.",
-      "next": "Do not build a learned allocator. Design a closer-to-operational validation of the fixed near-boundary rule using sequential review state and per-stratum preservation floors.",
+      "summary": "When expert time is limited, can two scores tell us where a third would change the recommendation?",
+      "current_result": "Prioritising close calls caught at least 95% of midpoint crossings across years combined, with a median 45% fewer simulated third reviews. Some years fell below that target. A separate study of later citations stopped before we examined the outcomes.",
+      "next": "Reproduce the result using the original review identifiers and test the rule against simpler alternatives. It is too early to recommend a staffing change.",
       "links": [
+        {
+          "label": "Examine the review result",
+          "href": "/results/#third-review"
+        },
+        {
+          "label": "Why the citation study stopped",
+          "href": "/results/#citation-study"
+        },
+        {
+          "label": "Review code and audits",
+          "href": "https://github.com/TsatsuAmable/agalmicresearch/tree/main/research/expert_attention"
+        },
         {
           "label": "Programme source",
           "href": "https://github.com/TsatsuAmable/agalmicresearch/tree/main/research/attention_allocation"
@@ -26,7 +38,11 @@
           "label": "v0.2 source-feasibility result",
           "href": "https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/TRACK_A_V02_SOURCE_FEASIBILITY_RESULT.md"
         }
-      ]
+      ],
+      "direction_id": "direction:attention-allocation",
+      "portfolio_id": "possibility:attention-allocation-under-abundance",
+      "question": "Which papers need another reviewer?",
+      "status": "Retrospective simulation"
     },
     {
       "id": "project:personal-capability-practice",
@@ -34,19 +50,23 @@
       "relationship": "Agalmic-owned applied practice",
       "state": "active",
       "kind": "capability practice",
-      "summary": "Test whether AI assistance can improve learning and performance in real work without leaving the human unable to understand or defend the result.",
-      "current_result": "The current Cognitive Kernel experiment is ready to move from prompt testing to matched real-world tasks. The useful evidence now is whether it improves outcomes while reducing rework and unnecessary human attention.",
-      "next": "Run the frozen pilot on real task pairs and compare completion, rework, human attention and understanding before adding more machinery.",
+      "summary": "Can AI help people build the skill to explain, check and adapt their own work?",
+      "current_result": "You can try the self-check now. The proposed study of AI guidance on matched work tasks has yet to establish a benefit.",
+      "next": "Compare similar tasks with and without guidance. Check how much rework each requires and what the person can still explain unaided.",
       "links": [
         {
-          "label": "Practice",
-          "href": "/practice/"
+          "label": "Try the self-check",
+          "href": "/practice/#self-check"
         },
         {
           "label": "Cognitive Kernel protocol",
           "href": "https://github.com/TsatsuAmable/agalmicresearch/tree/main/research/cognitive_kernel"
         }
-      ]
+      ],
+      "direction_id": "direction:personal-capability-practice",
+      "portfolio_id": "possibility:personal-capability-practice",
+      "question": "What can you do after the AI is gone?",
+      "status": "Practice exercise"
     },
     {
       "id": "project:organisational-morphogenesis",
@@ -54,17 +74,25 @@
       "relationship": "Agalmic-owned research and engineering programme",
       "state": "active",
       "kind": "experimental research",
-      "summary": "Develop a reusable ethics-aware organisational atom with demonstrable desirable properties, from which adaptive organisations can emerge. Philosophical research on agency, power and sovereignty informs but is independently valuable alongside engineering.",
-      "current_result": "Atom v0.2: executable local stakeholder interaction laboratory. Structured questions, source and mission corrections, delegated consultation, revision checks, shutdown and feedback closure; 39 engine assertions passed. Not yet a distributed organisation.",
-      "next": "Audit the existing atom, separate constitutional constraints from delegated objectives, and test human sovereignty, corrigibility and other properties from fresh seeds under adversity.",
+      "summary": "We are building a small software agent that can delegate work and form a team. Can people still change its instructions, correct a mistake or shut it down as the team grows?",
+      "current_result": "The v0.3 sandbox lets you change demand or withdraw authority. Two fictional bus trials show who loses a service when the rules change. They use scripted decisions. A separate series tests how AI agents respond to ambiguous evidence.",
+      "next": "Test whether a replacement can take over without disrupting services or forcing people to rely on the original operator.",
       "links": [
         {
-          "label": "Launch DAO v0.2 — stakeholder interaction",
-          "href": "/experiments/dao-atom-v02.html"
+          "label": "Who loses their bus?",
+          "href": "/experiments/dao-bus-dilemma.html"
         },
         {
-          "label": "Launch interactive DAO prototype v0.1",
-          "href": "/experiments/dao-atom-v01.html"
+          "label": "Bus contract trial",
+          "href": "/experiments/dao-bus-contract.html"
+        },
+        {
+          "label": "Growth sandbox v0.3",
+          "href": "/experiments/dao-growth-v03.html"
+        },
+        {
+          "label": "Interpreter booking test",
+          "href": "/results/#interpreter"
         },
         {
           "label": "Concept paper and programme roadmap",
@@ -78,7 +106,11 @@
           "label": "Candidate property registry",
           "href": "https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/dao/ATOM_PROPERTY_REGISTRY.md"
         }
-      ]
+      ],
+      "direction_id": "direction:organisational-morphogenesis",
+      "portfolio_id": "possibility:organisational-morphogenesis",
+      "question": "Who can overrule an automated organisation?",
+      "status": "Working prototypes"
     },
     {
       "id": "project:nemosyne",
@@ -86,9 +118,9 @@
       "relationship": "Independent related project and experimental testbed",
       "state": "related",
       "kind": "external testbed",
-      "summary": "Nemosyne is an independent project that can provide concrete experiments on representation, verification and discovery without becoming part of Agalmic Research.",
-      "current_result": "Its useful role is specific: test measurable questions about how representations and workflows affect people. It cannot establish the wider economic or institutional claims of Agalmic Research.",
-      "next": "Use Nemosyne only where the intervention and outcome can be observed and measured, while keeping project ownership separate.",
+      "summary": "Nemosyne is an independent project for exploring complex datasets.",
+      "current_result": "Different views of the same data let us test what helps people notice and verify patterns.",
+      "next": "Measure what people find, how long it takes and where they make mistakes.",
       "links": [
         {
           "label": "nemosyne.world",

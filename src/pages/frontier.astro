@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import portfolio from '../data/possibilityPortfolio.json';
 
-const active = portfolio.possibilities.filter((item) => item.state === 'active');
+import CurrentProjects from '../components/CurrentProjects.astro';
 const options = portfolio.possibilities.filter((item) => item.state === 'option');
 const parked = portfolio.possibilities.filter((item) => item.state === 'parked');
 ---
@@ -11,9 +11,10 @@ const parked = portfolio.possibilities.filter((item) => item.state === 'parked')
     <div class="shell">
       <p class="eyebrow">Possibility portfolio · current commitments</p>
       <h1>Put scarce effort where it can change capability.</h1>
-      <p class="lede">The Active Frontier now reflects the work actually consuming scarce attention: one flagship empirical programme, one owned capability practice, and one independent related testbed. Earlier conceptual directions remain preserved without masquerading as current projects.</p>
+      <p class="lede">We limit the number of active projects so there is time to finish and check each one. <a href="/projects/#nemosyne">Nemosyne</a> is an independent project that can help test specific questions.</p>
     </div>
   </header>
+  <CurrentProjects />
 
   <section class="section">
     <div class="shell thesis">
@@ -62,34 +63,6 @@ const parked = portfolio.possibilities.filter((item) => item.state === 'parked')
         <p>Before a direction consumes an Active Frontier slot, it should identify the external constraint that can change the decision, the minimum useful test, and the condition under which the claim, mechanism or special terminology would be narrowed, parked or retired.</p>
         <p>“Produce a better explanation” is not enough. A discriminating action should alter belief, capability, architecture, resource allocation or continuation.</p>
         <p><a href="/results/">See results, corrections and retired claims →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-number">Active frontier</span>
-        <div class="section-copy">
-          <h2>Where substantial effort is going now.</h2>
-          <p>Each active item must have a concrete next action tied to evidence or capability. Ownership boundaries are part of the state: Nemosyne appears here as an independent testbed, not an Agalmic-owned roadmap.</p>
-        </div>
-      </div>
-      <div class="index-list">
-        {active.map((item, i) => (
-          <article class="index-item">
-            <span class="index-meta">A{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-              <p><strong>Intended capability outcome:</strong> {item.worthwhile_future}</p>
-              <p><strong>Capacity created:</strong> {item.capacity_created.join(' · ')}</p>
-              <p><strong>Next discriminating action:</strong> {item.next_discriminating_action}</p>
-              <p class="muted"><strong>Lineage:</strong> {item.lineage_status}</p>
-            </div>
-            <span class="index-status">active</span>
-          </article>
-        ))}
       </div>
     </div>
   </section>

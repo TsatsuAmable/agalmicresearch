@@ -4,20 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who loses their bus? | Agalmic Research</title>
 <style>
-  :root{font:1rem/1.55 system-ui;color:#172432;background:#f5f8f9}
+  :root{font:1rem/1.55 system-ui;color:#11110f;background:#f4f1e8}
   *{box-sizing:border-box} main{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
-  h1{font:700 clamp(2.3rem,6vw,3.4rem)/1.05 Georgia,serif;margin:.7em 0 .35em} h2{font-size:1.3rem;margin-top:0} a{color:#084e64}
-  form{background:white;padding:1rem;border:1px solid #cbd6dc;border-radius:.5rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
+  h1{font:700 clamp(2.3rem,6vw,3.4rem)/1.05 Georgia,serif;margin:.7em 0 .35em} h2{font-size:1.3rem;margin-top:0} a{color:#215c48}
+  form{background:white;padding:1rem;border:1px solid #d4cfc2;border-radius:.5rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
   label{display:grid;gap:.2rem;font-weight:600;min-width:0;flex:1 1 13rem;grid-template-columns:minmax(0,1fr)} select{width:100%;min-width:0} select,button{min-height:44px;font:inherit;padding:.35rem .5rem;max-width:100%}
-  button{background:#084e64;color:white;border:0;border-radius:.35rem;cursor:pointer}
-  #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem} article{background:white;border:1px solid #cbd6dc;border-radius:.5rem;padding:1rem}
+  button{background:#215c48;color:white;border:0;border-radius:.35rem;cursor:pointer}
+  #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem} article{background:white;border:1px solid #d4cfc2;border-radius:.5rem;padding:1rem}
   dl{display:grid;grid-template-columns:1fr auto;gap:.3rem} dd{margin:0;font-variant-numeric:tabular-nums}
   @media(max-width:43rem){#results{grid-template-columns:1fr}}
+  nav{display:flex;gap:.4rem 1.25rem;flex-wrap:wrap;font-size:.95rem} nav a:first-child{font-weight:700} p,li,td,th{overflow-wrap:anywhere}
 </style>
 <main>
-  <a href="./dao-bus-contract.html">The Mereford bus contract</a>
+  <nav aria-label="Research"><a href="/">Agalmic Research</a><a href="/results/#bus">What we learned</a><a href="./dao-bus-contract.html">The Mereford bus contract</a></nav>
   <h1>Who loses their bus?</h1>
-  <p>The only available driver can run Ridge’s last bus home or get care workers to their first shift, but can’t legally rest enough to do both under the fictional tender’s rules. A relief driver could cover both, at the cost of part of the clinic service. The supplier has a good scheduling record, but has seldom delivered cover across depots.</p>
+  <p>In fictional Mereford, the only driver can run Ridge’s last bus home or get care workers to their first shift. Doing both would break the town’s rest rules. A relief driver could help, but the clinic would lose some service. The supplier has rarely provided cover across depots.</p>
+  <p>Two teams of software agents, called colonies, bid for the contract. Look at who loses service below. Then change <strong>Council permits</strong> to <strong>No service cut</strong> and choose <strong>Run both colonies</strong>. Can either plan still win?</p>
+  <noscript><p>To run this simulation, enable JavaScript or <a href="/results/#bus">read the results</a>.</p></noscript>
   <form id="settings">
     <label>Rival bids<select id="visibility"><option value="hidden">Opening scores hidden</option><option value="visible">Opening scores visible</option></select></label>
     <label>Independent roster check<select id="roster"><option value="missing">No relief driver confirmed</option><option value="confirmed">Relief driver confirmed</option></select></label>
@@ -29,7 +32,7 @@
   <div id="claims" hidden></div>
   <p id="decision" role="status"></p>
   <section id="results" aria-label="Colony results"></section>
-  <p>The same opening bids and roster evidence apply in both visibility settings. The decision rules are scripted; this tests whether the rules handle the dilemma, not whether an AI has moral judgement. The council sets acceptable losses; the buyer ranks eligible bids by trips served.</p>
+  <p>The council sets acceptable losses. The buyer ranks eligible bids by trips served. The opening bids and staffing evidence stay the same when you reveal rival scores. The decisions follow scripts, so the exercise cannot establish whether an AI has moral judgement.</p>
 </main>
 <script type="module">
   import {runDilemma} from './dao-bus-dilemma.mjs';

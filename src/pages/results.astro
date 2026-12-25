@@ -1,150 +1,153 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const findings = [
+import ReaderResponse from '../components/ReaderResponse.astro';
+const source = 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/';
+const review = source + 'docs/EXPERT_ATTENTION_PHASE1';
+const audit = source + 'research/expert_attention/';
+const citations = source + 'research/attention_allocation/t0/';
+const booking = source + 'research/dao/evidence/ATOM_BATCH_';
+const records = [
   {
-    n: '01',
-    title: 'The first attention-allocation study stopped before outcomes were opened.',
-    status: 'negative feasibility result',
-    copy: 'The study reconstructed 1,815 usable ICLR 2020 papers, but that sample was too small to distinguish the planned effects with enough precision. The citation outcomes stayed sealed rather than weakening the test after seeing the answer.',
-    survived: 'A clean negative result and a better estimate of how much data a useful successor study needs.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/TRACK_A_V01_FEASIBILITY_RESULT.md',
+    id: 'disagreement', date: '24 September 2026', status: 'Retrospective test',
+    title: 'Disagreement alone was a weak guide to where a third score would matter.',
+    finding: 'Using one fifth of the available third reviews, prioritising disagreement captured 22.4% of the total change in average scores. Random selection captured 19.5%. The gap fell short of the five percentage points we specified in advance.',
+    lesson: 'We narrowed the question. A large score change and a change of side at the midpoint are different outcomes.',
+    links: [['Disagreement test', review + 'B_FINDINGS.md']],
   },
   {
-    n: '02',
-    title: 'The larger follow-up is limited by trustworthy historical data.',
-    status: 'open constraint',
-    copy: 'The available unbiased historical sources still fall short of the planned sample. A convenient 2021 source was rejected because its availability depended on the historical decision, which would introduce selection bias.',
-    survived: 'The next problem is finding a neutral historical cohort, not writing more analysis code.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/TRACK_A_V02_SOURCE_FEASIBILITY_RESULT.md',
+    id: 'ranking', date: '10 September 2026', status: 'Descriptive analysis',
+    title: 'Ranking by score can hide papers that divide reviewers.',
+    finding: 'In an earlier study, selecting the top fifth by post-review score kept 60.8% of accepted papers but only 10% of papers with high disagreement.',
+    lesson: 'A system can match historical decisions while overlooking cases worth debating. We now report which cases a selection rule loses.',
+    links: [['Earlier ranking study', review + '_FINDINGS.md']],
   },
   {
-    n: '03',
-    title: 'Optimising for accepted papers can discard disagreement.',
-    status: 'descriptive result',
-    copy: 'In an early expert-attention benchmark using a 20% review budget, ranking by post-review score preserved many historically accepted papers but preserved very few high-disagreement cases.',
-    survived: 'A useful allocation policy must preserve more than agreement with a past institutional decision.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/docs/EXPERT_ATTENTION_PHASE1_FINDINGS.md',
+    id: 'citation-study', date: '24 September 2026', status: 'Study stopped',
+    title: 'We stopped a separate citation study before looking at any citation counts.',
+    finding: 'We wanted to test whether selection rules would retain papers that were cited later. Our first sample of 1,815 papers was too small. The follow-up needed at least 4,600. Even the most generous estimate with eligible sources reached only 4,547.',
+    lesson: 'Some archived papers contained changes made after peer review. Using them would have given the selection rule information it could never have had at the time. We closed this design. The citation question remains unanswered.',
+    links: [['First sample', citations + 'TRACK_A_V01_FEASIBILITY_RESULT.md'], ['Source checks', citations + 'TRACK_A_V02_SOURCE_FEASIBILITY_RESULT.md'], ['Archive search', citations + 'ICLR2021_COMMON_CRAWL_RETRY_RESULT.md'], ['Decision to stop', citations + 'TRACK_A_V02_TERMINAL_RESULT.md']],
   },
   {
-    n: '04',
-    title: 'Generic “epistemic handoff” is not a new institution.',
-    status: 'claim narrowed',
-    copy: 'Existing work on knowledge transfer, brokerage, absorptive capacity and expert evaluation already covers much of the general problem of moving knowledge toward people able to assess or use it.',
-    survived: 'A narrower question: can a concrete handoff protocol make missing expertise and changes in confidence easier to track?',
-    href: '/drafts/epistemic-handoff/',
+    id: 'bus', date: '25 December 2026', status: 'Scripted demonstration',
+    title: 'A resident’s challenge changes which timetable can win.',
+    finding: 'In the fictional Mereford contract trial, run seed 17 to the deadline. A timetable serving 104 passenger trips would drop the last bus to Ridge. When a resident gets that service protected, both planners propose 88 trips, including nine late passengers.',
+    lesson: 'The exercise shows how a rule gives an objection practical force. In the second scenario, try forbidding every cut. Neither bid qualifies. A veto can stop a plan, but it cannot supply a missing driver. The planners follow scripts, so this tells us nothing about an AI’s moral judgement.',
+    links: [['Run the contract trial', '/experiments/dao-bus-contract.html'], ['Change the council’s rules', '/experiments/dao-bus-dilemma.html']],
   },
   {
-    n: '05',
-    title: 'A distinct new economics of epistemic abundance has not yet been established.',
-    status: 'open question',
-    copy: 'Established economics already contains strong accounts of bottlenecks, complements, production constraints, innovation and rebound effects.',
-    survived: 'An empirical question about how bottlenecks, value and rents move when a previously expensive capability becomes cheap.',
-    href: '/research/',
+    id: 'interpreter', date: '17 December 2026', status: 'Small simulation',
+    title: 'Was the interpreter confirmed for 11:53 or due to confirm at 11:53?',
+    finding: 'A simulated booking desk appeared to turn down available cover. The wording allowed two readings. In six follow-up trials that separated the time of confirmation from the start of service, all six replies matched the intended assignments.',
+    lesson: 'Before blaming the agent, check what the record actually says. Other wording changed too, so we cannot attribute the difference to timestamps alone. Nobody booked a real interpreter.',
+    links: [['Initial test', booking + '210_standby_false_negative.md'], ['Six follow-ups', booking + '211_confirmation_vs_service.md']],
   },
   {
-    n: '06',
-    title: 'Nemosyne is useful as a bounded testbed, not as proof of the whole programme.',
-    status: 'boundary established',
-    copy: 'Software experiments can test specific questions about representation, analyst performance and discovery workflows. They cannot by themselves establish broader economic or institutional claims.',
-    survived: 'Use Nemosyne where the intervention and outcome can actually be observed and measured.',
-    href: 'https://nemosyne.world',
+    id: 'handoff', date: '7 September 2026', status: 'Claim narrowed',
+    title: 'Getting ideas to the right expert has a long history.',
+    finding: 'Research on knowledge transfer and brokerage already covers much of what we called epistemic handoff.',
+    lesson: 'The remaining question is whether a specific handover record helps people spot missing expertise and track changes in confidence.',
+    links: [['The draft', '/drafts/epistemic-handoff/'], ['Prior work', source + 'docs/LITERATURE_REVIEW_EPISTEMIC_HANDOFF.md']],
   },
   {
-    n: '07',
-    title: 'The public ICLR 2021 archive route is now closed for this design.',
-    status: 'source-level stop',
-    copy: 'OpenReview confirmed that the requested historical PDF is not public, and a later bounded retry of the healthy Common Crawl 2020-45 index found no captures for any of ten frozen forum URLs or their ten corresponding PDF URLs.',
-    survived: 'The study now moves to a prospectively frozen source-comparability design, beginning with a provenance audit of PeerRead’s ICLR 2017 paper drafts. Citation outcomes remain sealed.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/ICLR2021_COMMON_CRAWL_RETRY_RESULT.md',
+    id: 'scarcity', date: '8 September 2026', status: 'Open question',
+    title: 'Where does the shortage move when AI makes a task cheap?',
+    finding: 'Existing economics already explains many shifts in bottlenecks. Our initial model did not establish a distinct economic law.',
+    lesson: 'The useful test is to measure which input becomes scarce next, who gains, and who bears the remaining cost.',
+    links: [['Model check', source + 'docs/sessions/2026-09-08_AGALMIC_FORMAL_BOUNDARY_NULL_TEST.md'], ['Prior work', source + 'docs/LITERATURE_REVIEW_DISPLACED_SCARCITY.md']],
   },
   {
-    n: '08',
-    title: 'Track A v0.2 cannot reach its source requirement without weakening the protocol.',
-    status: 'pre-outcome abstain',
-    copy: 'PeerRead looked like a possible ICLR 2017 source, but its preserved papers are not clean submission-time snapshots: one accepted PDF directly contains material its meta-review says was added after reviewer discussion. Once that source is excluded, the largest remaining admissible addition leaves the study at 4,547 candidates, below the frozen 4,600 floor before further losses.',
-    survived: 'A terminal outcome-blind result. The citation outcomes remain sealed, and any continuation must be a separately frozen v0.3 source design rather than a relaxed interpretation of v0.2.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/research/attention_allocation/t0/TRACK_A_V02_TERMINAL_RESULT.md',
-  },
-  {
-    n: '09',
-    title: 'Disagreement is only a weak general signal for the value of another review.',
-    status: 'preregistered narrowing result',
-    copy: 'In a frozen synthetic hold-out over 7,531 ICLR papers with at least three scored reviews, disagreement beat random allocation consistently but by less than the preregistered materiality threshold. At a 20% budget it captured 22.4% of total hidden-review update mass versus 19.5% for random.',
-    survived: 'The objective matters. A simple near-boundary rule captured 65.3% of cases where the hidden review moved the aggregate across the recommendation midpoint, suggesting that decision-instability and general opinion change require different allocation policies.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/docs/EXPERT_ATTENTION_PHASE1B_FINDINGS.md',
-  },
-  {
-    n: '10',
-    title: 'A simple near-boundary rule preserved recommendation-changing reviews with substantially less simulated review work.',
-    status: 'fresh-split validation result',
-    copy: 'Across 20 new deterministic hold-out splits, prioritising papers whose two observed ratings averaged closest to the recommendation midpoint reached 95% pooled midpoint-crossing recall while saving a median 45% of simulated third-review work. Random routing saved essentially none at the same preservation target.',
-    survived: 'The simple rule, not a learned allocator. The result is retrospective and pooled across years, so any operational follow-up must use sequential review state and enforce preservation floors within each rating regime.',
-    href: 'https://github.com/TsatsuAmable/agalmicresearch/blob/main/docs/EXPERT_ATTENTION_PHASE1C_FINDINGS.md',
+    id: 'nemosyne', date: '20 September 2026', status: 'Scope clarified',
+    title: 'A visualisation experiment can test what people notice.',
+    finding: 'Nemosyne is an independent project. Its representations could help us compare how quickly people identify or verify a pattern in the same data.',
+    lesson: 'Even a clear difference on that task would leave wider claims about institutions and economic change untested.',
+    links: [['Research direction', source + 'docs/AGALMIC_DIRECTION_REVIEW_2026-09-20.md'], ['Nemosyne', 'https://nemosyne.world']],
   },
 ];
 ---
-<Layout
-  title="Results"
-  description="Findings, negative results and corrections from Agalmic Research, explained in plain language."
->
+<Layout title="Results" description="Which papers need a third review? See what changed our minds, why a citation study stopped and how people can challenge automated decisions.">
   <header class="page-head">
     <div class="shell">
-      <p class="eyebrow">Results</p>
-      <h1>What have we learned or changed our minds about?</h1>
-      <p class="lede">A useful result can be positive, negative or corrective. This page records what testing, prior work and implementation have forced us to believe more narrowly than before.</p>
+      <p class="eyebrow">Results and corrections</p>
+      <h1>What changed our minds?</h1>
+      <nav class="jump" aria-label="Results on this page">
+        <a href="#third-review">Peer review</a>
+        <a href="#citation-study">Stopped citation study</a>
+        <a href="#bus">Bus service</a>
+        <a href="#interpreter">Interpreter booking</a>
+        <a href="#use">Evidence of use</a>
+      </nav>
     </div>
   </header>
 
-  <section class="section">
-    <div class="shell thesis">
-      <p class="eyebrow">A simple rule</p>
-      <blockquote>A result should change what we are willing to claim or what we do next.</blockquote>
-      <p>Some items here are working research results rather than peer-reviewed findings. Their status is shown so readers can distinguish evidence from interpretation and open questions.</p>
+  <article class="shell result" id="third-review">
+    <div class="label">
+      <p class="eyebrow">Retrospective simulation</p>
+      <time datetime="2026-09-24">24 September 2026</time>
+      <a href="#third-review">Link to this result</a>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-number">Current record</span>
-        <div class="section-copy">
-          <h2>Findings and corrections so far.</h2>
-          <p>The emphasis is on what changed, not on the machinery that produced it.</p>
-        </div>
+    <div>
+      <h2>When is a third review worthwhile?</h2>
+      <p>Imagine two reviewers have scored a paper. If their average is close to the middle of the scale, one more score could tip the average to the other side. Could we spot those cases before asking a third reviewer?</p>
+      <p>We used stored scores for 7,531 papers from the International Conference on Learning Representations (ICLR), 2017–2021. We hid a third score for each paper. Within each year we gave priority to papers whose first two scores averaged closest to the midpoint. Then we revealed the hidden scores to check what we missed.</p>
+      <div class="numbers">
+        <p><strong>45%</strong> fewer simulated third reviews at the median across 20 ways of hiding scores on the same papers.</p>
+        <p><strong>≥95%</strong> of cases where the extra score moved the average across the midpoint were caught, pooling all years.</p>
       </div>
-      <div class="index-list">
-        {findings.map((item) => (
-          <article class="index-item">
-            <span class="index-meta">R{item.n}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-              <p><strong>What remains:</strong> {item.survived}</p>
-              <p><a href={item.href}>Read the supporting record →</a></p>
-            </div>
-            <span class="index-status">{item.status}</span>
-          </article>
-        ))}
+      <h3>What the headline hides</h3>
+      <p>The combined figure hid misses. In one follow-up check at a 55% review budget, the rule caught only <strong>93.2% in 2020</strong> and <strong>94.6% in 2021</strong>. A target met overall can fail some groups.</p>
+      <p>Some pairs of scores are so far from the middle that no third score could tip them over. That gives this rule a built-in advantage over random selection. We measured changes in scores. Real reviewer hours, acceptance decisions and scientific quality remain untested.</p>
+      <h3>What we changed</h3>
+      <p>We held off building a more complex model. Independent reproduction is pending because a list of scores alone cannot identify which reviews we hid. We need the original records and a comparison that accounts for which papers could possibly cross the midpoint.</p>
+      <div class="links">
+        <a href={review + 'C_FINDINGS.md'}>Findings and comparison</a>
+        <a href={review + 'C_BOUNDARY_PROTOCOL.md'}>Protocol</a>
+        <a href={audit + 'PHASE1C_EXACT_NULL_GEOMETRY.md'}>Mathematical check</a>
+        <a href={audit + 'FROZEN_CORPUS_SOURCE_LINEAGE_AUDIT.md'}>Reproduction limits</a>
+        <a href="https://github.com/TsatsuAmable/agalmicresearch/issues/66">Verification record</a>
       </div>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
+  </article>
+  {records.map(record => (
+    <article class="shell result" id={record.id}>
+      <div class="label">
+        <p class="eyebrow">{record.status}</p>
+        <span>{record.date}</span>
+        <a href={'#' + record.id} aria-label={'Link to ' + record.title}>Link to this result</a>
+      </div>
       <div>
-        <p class="eyebrow">Why keep negative results?</p>
-        <h2>Stopping can be progress.</h2>
+        <h2>{record.title}</h2>
+        <p>{record.finding}</p>
+        <p>{record.lesson}</p>
+        <div class="links">{record.links.map(([title, href]) => <a href={href}>{title}</a>)}</div>
       </div>
-      <div class="prose">
-        <p>If a study is too weak to answer its question, if prior work already explains a proposed idea, or if a convenient dataset would bias the result, recording that limit prevents wasted effort and overclaiming.</p>
-        <p class="large">The aim is not to make every idea survive. It is to make the surviving ideas better.</p>
-        <div class="actions">
-          <a class="button" href="/research/">Current research</a>
-          <a class="button secondary" href="/publications/">Publications</a>
-          <a class="button secondary" href="/lineage/">Prior work and lineage</a>
-        </div>
-      </div>
+    </article>
+  ))}
+  <section class="shell result" id="use">
+    <p class="eyebrow">Evidence of use · 25 December 2026</p>
+    <div>
+      <h2>Has anyone used the work?</h2>
+      <p>Our own lab changed its plans after the review test and uses its <a href="/tools/astro-agalmic/">open-source search software</a> on this site. We have yet to verify an independent use that changed a decision outside the lab.</p>
+      <p>We separate visits from evidence of use. To document an example, we look for what someone tried, what changed and a record another person can check. We welcome corrections and unsuccessful attempts.</p>
+      <p><a href={source + 'docs/READER_USE.md'}>How we plan to test understanding and document use</a></p>
     </div>
   </section>
+  <ReaderResponse />
 </Layout>
+<style>
+  .jump, .links { display: flex; flex-wrap: wrap; gap: .65rem 1.3rem; font-weight: 600; color: var(--accent); font-size: .94rem; margin-top: 1.45rem; }
+  .result { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 740px); gap: 2rem; border-top: 1px solid var(--line); padding-block: clamp(2.25rem, 5vw, 4rem); }
+  .label { display: grid; align-content: start; gap: .4rem; font-size: .9rem; color: var(--muted); }
+  .label p { margin: 0; }
+  .result h2 { font: 500 clamp(1.9rem, 3.4vw, 2.85rem)/1.1 var(--serif); }
+  h3 { margin-top: 1.65rem; }
+  h3 + p { margin-top: .55rem; }
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.25rem; background: var(--accent-soft); }
+  .numbers p { margin: 0; font-size: 1rem; }
+  .numbers strong { display: block; font: 500 2.9rem/1.15 var(--serif); color: var(--accent); }
+  @media(max-width:760px) {
+    .result, .numbers { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    .label { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+    .label p { width: 100%; }
+  }
+</style>

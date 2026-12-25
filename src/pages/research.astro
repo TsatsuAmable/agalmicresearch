@@ -1,109 +1,51 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const internal = (segment) => `${base}/${segment.replace(/^\//, '')}`;
-
-const areas = [
-  [
-    'Attention and selection',
-    'When AI can produce more ideas than people can examine, how should scarce human attention be used? We study ways to choose what deserves deeper evaluation without quietly excluding unusual or uncertain possibilities.',
-  ],
-  [
-    'Making knowledge useful',
-    'Why do good ideas fail to become useful knowledge or practical capability? We study the gaps between finding information, understanding it, testing it and being able to act on it.',
-  ],
-  [
-    'Representation and discovery',
-    'How does the form in which information is presented change what people can notice, understand and discover? This includes experiments with visual and computational representations of complex data.',
-  ],
-  [
-    'Economics of abundance',
-    'What changes when information, software, analysis or other valuable goods become much cheaper to produce? We study the new bottlenecks, scarce complements and shifts in value that follow.',
-  ],
+const questions = [
+  ['Human control', 'Who can change the rules?', 'An automated planner can maximise passenger numbers while leaving a neighbourhood without a bus home. We test whether the people affected can challenge the plan, redirect the work or replace the operator.', 'Try the bus dilemma', '/experiments/dao-bus-dilemma.html'],
+  ['Attention', 'Where does another expert make a difference?', 'Reviewers cannot read every paper. We use historical scores to test what gets missed when a team decides which papers deserve another look.', 'Examine the third-review result', '/results/#third-review'],
+  ['Learning', 'What can people do without the assistant?', 'A polished answer can hide a gap in understanding. We ask whether the person responsible can explain the work, find a mistake and adapt it to a new situation.', 'Try the self-check', '/practice/#self-check'],
+  ['Representation', 'What does the way we display data hide?', 'Different views of the same data may reveal different patterns. Nemosyne, an independent project, gives us a way to test which patterns people can actually find and verify.', 'See how Nemosyne relates', '/projects/#nemosyne'],
+  ['Economics', 'When one task gets cheaper, who benefits?', 'If AI makes a report cheap to write, checking it may take up more of the budget. We want to know when costs fall overall and when they simply land on someone else.', 'Read the open question', '/results/#scarcity'],
 ];
 ---
-<Layout
-  title="Research"
-  description="Research on attention, useful knowledge, representation and the economics of abundance in a world of increasingly capable AI."
->
+<Layout title="Research" description="Five questions about AI, attention, human control, learning, data and economics. Follow each question to a result or experiment.">
   <header class="page-head">
     <div class="shell">
-      <p class="eyebrow">Research</p>
+      <p class="eyebrow">Research questions</p>
       <h1>What becomes scarce when knowledge becomes abundant?</h1>
-      <p class="lede">Agalmic Research studies the gap between having more ideas and being able to do something worthwhile with them. The central questions concern attention, judgment, understanding, validation, representation and the practical use of knowledge.</p>
+      <p class="lede">Five questions guide the lab. Some have working experiments. Others are still open. <a href="/projects/">See what we’re testing now.</a></p>
     </div>
   </header>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-number">Questions</span>
-        <div class="section-copy">
-          <h2>Four connected areas.</h2>
-          <p>These are research questions, not separate departments or claims that a new field has already been established.</p>
+  <section class="shell questions" aria-label="Research themes">
+    {questions.map(([theme,title,copy,action,href]) => (
+      <article>
+        <p class="eyebrow">{theme}</p>
+        <div>
+          <h2>{title}</h2>
+          <p>{copy}</p>
+          <a href={href}>{action} →</a>
         </div>
-      </div>
-      <div class="grid">
-        {areas.map(([title, copy], index) => (
-          <article class="card">
-            <span class="card-kicker">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </article>
-        ))}
-      </div>
-    </div>
+      </article>
+    ))}
   </section>
-
   <section class="section">
     <div class="shell split">
-      <div>
-        <p class="eyebrow">Current study</p>
-        <h2>How should scarce attention be allocated among too many plausible ideas?</h2>
-      </div>
+      <h2>How we check our work</h2>
       <div class="prose">
-        <p class="large"><strong>Attention Allocation Under Cognitive Abundance</strong> is the main empirical study currently underway.</p>
-        <p>The first historical study successfully reconstructed 1,815 usable ICLR paper candidates, but that sample was not large enough to answer the planned question with the required precision. The study stopped before looking at the outcome data.</p>
-        <p>A larger follow-up is currently limited by the availability of historical data that can be collected without introducing selection bias. That is a useful result in itself: the present obstacle is trustworthy data, not more analysis code.</p>
+        <p>We use existing research and data first. When a study falls short, we explain what we could establish and what made us stop.</p>
+        <a href="/results/#citation-study">Why the citation study stopped</a>
         <div class="actions">
-          <a class="button" href={internal('projects')}>See the project</a>
-          <a class="button secondary" href={internal('results')}>See results and corrections</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
-      <div>
-        <p class="eyebrow">A real-world testbed</p>
-        <h2>Representation can change what people notice.</h2>
-      </div>
-      <div class="prose">
-        <p><a href="https://nemosyne.world">Nemosyne</a> is an independent project that can be used to test specific questions about representation and discovery.</p>
-        <p>For example, different ways of arranging the same dataset may make patterns easier or harder to see. Those effects can be measured rather than assumed.</p>
-        <p>Nemosyne does not belong to Agalmic Research, and software experiments cannot answer every economic or institutional question raised here.</p>
-        <p><a href="https://nemosyne.world">Visit nemosyne.world ↗</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
-      <div>
-        <p class="eyebrow">For readers who want the machinery</p>
-        <h2>Methods and research records remain open.</h2>
-      </div>
-      <div class="prose">
-        <p>The site also keeps the detailed methods, prior-art work, negative results and provenance records behind the research. They are useful for scrutiny and reuse, but they do not need to be the first thing every visitor sees.</p>
-        <div class="actions">
-          <a class="button secondary" href={internal('method')}>Methods</a>
-          <a class="button secondary" href={internal('lineage')}>Prior work and lineage</a>
-          <a class="button secondary" href={internal('provenance')}>Provenance</a>
-          <a class="button secondary" href={internal('explore')}>Explore everything</a>
+          <a class="button" href="/method/">Methods</a>
+          <a class="button secondary" href="/lineage/">Prior work</a>
+          <a class="button secondary" href="/provenance/">Sources and contributions</a>
         </div>
       </div>
     </div>
   </section>
 </Layout>
+<style>
+  article { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 740px); gap: 2rem; border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3rem); }
+  h2 { font: 500 clamp(1.85rem, 3vw, 2.65rem)/1.1 var(--serif); }
+  article a { color: var(--accent); font-weight: 600; }
+  @media(max-width: 760px) { article { display: block; } }
+</style>

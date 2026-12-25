@@ -2,43 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import KnowledgeExplorer from '../components/KnowledgeExplorer.astro';
 import index from '../data/knowledgeIndex.json';
+import CurrentProjects from '../components/CurrentProjects.astro';
 
-const activeDirections = index.objects.filter((item) => item.layer === 'direction' && item.commitment === 'active');
 ---
-<Layout
-  title="Explore"
-  description="Explore Agalmic Research through its current questions, projects, publications and deeper research record."
->
+<Layout title="Explore" description="Find current experiments, working papers, open questions, research methods and earlier findings.">
   <header class="page-head">
     <div class="shell">
       <p class="eyebrow">Explore</p>
-      <h1>Start with the questions. Go deeper when you need to.</h1>
-      <p class="lede">Agalmic Research contains papers, experiments, notes, methods and supporting records. You do not need to understand all of that machinery to find the useful parts.</p>
+      <h1>Find a question or a result</h1>
+      <p class="lede"><a href="#knowledge-explorer">Filter the full collection</a> by topic or <a href="/search/">search the text</a> of papers and experiments.</p>
     </div>
   </header>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-number">Current work</span>
-        <div class="section-copy">
-          <h2>What is receiving attention now.</h2>
-          <p>These are the few directions currently being tested or developed.</p>
-        </div>
-      </div>
-      <div class="direction-strip">
-        {activeDirections.map((item) => (
-          <article class="direction-card">
-            <p class="eyebrow">{item.status}</p>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
-            <p class="direction-next"><strong>Next:</strong> {item.direction}</p>
-            <p><a href={item.href}>Open →</a></p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+  <CurrentProjects />
 
   <section class="section">
     <div class="shell">

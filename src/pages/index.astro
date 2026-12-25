@@ -1,122 +1,128 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ReaderResponse from '../components/ReaderResponse.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const internal = (segment) => `${base}/${segment.replace(/^\//, '')}`;
-
-const areas = [
+const paths = [
   {
-    n: '01',
-    title: 'Attention in a world of abundant ideas',
-    copy: 'If machines can generate thousands of plausible ideas, which ones deserve scarce human attention? We study how to direct limited evaluation effort without simply favoring whatever an AI system happens to produce.',
+    kind: 'Simulation', title: 'Who loses their bus?',
+    copy: 'One driver can take people home tonight or get care workers to their first shift. Which service would you protect?',
+    action: 'Set the council’s rules', href: '/experiments/dao-bus-dilemma.html',
   },
   {
-    n: '02',
-    title: 'Making knowledge useful',
-    copy: 'Having information is not the same as knowing how to use it. We study how knowledge moves from discovery to understanding, validation and action, and what keeps good ideas from becoming useful capabilities.',
+    kind: 'Research finding', title: 'When is a third review worthwhile?',
+    copy: 'We tested which papers a third score could tip across the midpoint. In one check, a rule that worked overall fell short in two years.',
+    action: 'Examine the evidence', href: '/results/#third-review',
   },
   {
-    n: '03',
-    title: 'Representation and discovery',
-    copy: 'The way information is represented affects what people can see and understand. Nemosyne is an independent experimental system for exploring new ways to navigate and reason about complex datasets.',
-  },
-  {
-    n: '04',
-    title: 'Economics of abundance',
-    copy: 'What happens when things that were once expensive become extremely cheap? We study how abundance changes value, moves bottlenecks and creates new forms of scarcity.',
-  },
-  {
-    n: '05',
-    title: 'Organisational agency and human sovereignty',
-    copy: 'Can autonomous organisations grow in capability while expanding human agency and remaining accountable to their constituents? We develop and test reusable organisational atoms and investigate their philosophical foundations.',
+    kind: 'Self-check', title: 'What did you learn with AI?',
+    copy: 'Take a piece of work you finished with AI. Close the assistant and see what you can explain, question and adapt on your own.',
+    action: 'Try three questions', href: '/practice/#self-check',
   },
 ];
 ---
-<Layout
-  description="Agalmic Research studies how abundant knowledge and AI-generated capability can become practical progress, especially when attention, judgment, validation, trust and expertise remain scarce."
->
-  <section class="hero">
-    <div class="shell">
-      <p class="eyebrow">Agalmic Research</p>
-      <h1>Making abundance useful.</h1>
-      <p class="lede">
-        Agalmic Research turns abundant knowledge and AI-generated capabilities into practical progress.
-      </p>
-      <p class="lede">
-        We focus on the problems abundance does not solve: limited attention, judgment, validation, trust and expertise. Our work begins where ideas become cheap. We ask how to find the ideas worth pursuing, understand and test them, and turn them into tools and results people can use.
-      </p>
+<Layout description="One researcher working with AI to study human judgement, learning and control. Try a bus simulation, examine peer-review evidence or check what you learned with AI.">
+  <header class="shell opening">
+    <div>
+      <p class="eyebrow">Independent research on AI and society</p>
+      <h1>When AI makes more possible, who gets to decide what counts as <em>better?</em></h1>
+    </div>
+    <div class="intro">
+      <p>Agalmic Research is an independent lab run by one researcher working with AI. We study how increasingly abundant machine intelligence changes work, human judgement and power.</p>
+      <p>We build experiments and publish what we learn, including where we were wrong.</p>
+      <a href="#principles">What we stand for <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <section class="shell paths" aria-label="Try the research">
+    {paths.map((path, i) => (
+      <a class="path" href={path.href}>
+        <div class="path-head">
+          <span class="eyebrow">{path.kind}</span>
+          <svg viewBox="0 0 84 50" width="84" height="50" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+            {i === 0 && <g>
+              <path d="M3 41h77M68 41V17m-6 6h6" />
+              <circle cx="68" cy="11" r="6" fill="var(--accent-soft)"/><path d="M65 11h6" />
+              <path fill="var(--accent-soft)" d="M7 36V16q0-6 6-6h32q6 0 8 6l3 10v10Z"/>
+              <path d="M8 26h47M17 15h-5v7h5zm5 0h6v7h-6zm11 0h6v7h-6zm11 11V15h8M9 31h4m38 0h4" />
+              <circle cx="18" cy="36" r="5" fill="var(--paper)"/><circle cx="45" cy="36" r="5" fill="var(--paper)"/>
+            </g>}
+            {i === 1 && <g>
+              <path d="M6 25h72m-72-4v8m72-8v8M42 5v40" stroke-dasharray="3 3"/>
+              <circle cx="18" cy="25" r="5" fill="var(--accent-soft)"/><circle cx="52" cy="25" r="5" fill="var(--accent-soft)"/>
+              <path d="M35 20V9h27l-4-4m4 4-4 4M65 38H43m0 0 4-4m-4 4 4 4"/>
+              <circle cx="65" cy="25" r="5" fill="currentColor"/>
+            </g>}
+            {i === 2 && <g>
+              <path d="M8 10q17-6 31 2v32q-14-8-31-2Zm31 2q13-7 26-4m-26 36q12-7 31-2V26"/>
+              <path d="M15 17q9-2 17 1m-17 6q9-2 17 1m-17 6q6-1 12 0m21 3 10-3L79 10l-6-6-22 21Z" fill="var(--accent-soft)"/>
+              <path d="m51 25 7 6M68 9l6 6"/>
+            </g>}
+          </svg>
+        </div>
+        <h2>{path.title}</h2>
+        <p>{path.copy}</p>
+        <span class="action">{path.action} <span aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </section>
+
+  <section class="shell commitments" id="principles">
+    <div>
+      <p class="eyebrow">What we stand for</p>
+      <h2>Abundance moves scarcity.</h2>
+      <p>Suppose AI writes a hundred proposals in the time it takes to check one. Who will read them, whose priorities will count, and who can put a good proposal into practice?</p>
+      <p>We call the study of how to make valuable things more widely available <em>agalmics</em>.</p>
+    </div>
+    <div>
+      <h3>Leave people more capable</h3>
+      <p>We ask what people can still do when the assistance goes away.</p>
+      <h3>Keep power with the people affected</h3>
+      <p>People should be able to question an automated decision, change its rules and stop the system they authorised.</p>
+      <h3>Let evidence change the work</h3>
+      <p>We build on existing knowledge, show our methods and explain why we withdrew a claim or stopped a study.</p>
       <div class="actions">
-        <a class="button" href={internal('research')}>Explore the research</a>
-        <a class="button secondary" href={internal('projects')}>See current projects</a>
+        <a class="button" href="/projects/">Current projects</a>
+        <a class="button secondary" href="/results/">Results and corrections</a>
       </div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="shell thesis">
-      <p class="eyebrow">The problem</p>
-      <blockquote>Abundance does not remove scarcity. It moves it.</blockquote>
-      <p>AI can now generate ideas, information and analysis at unprecedented scale. Agalmic Research studies the new bottlenecks created by that abundance and develops ways to overcome them, helping people evaluate ideas more effectively, learn faster and build what matters.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <span class="section-number">Current questions</span>
-        <div class="section-copy">
-          <h2>What we are working on.</h2>
-          <p>Five connected questions sit at the centre of the research.</p>
-        </div>
-      </div>
-      <div class="grid">
-        {areas.map((item) => (
-          <article class="card">
-            <span class="card-kicker">{item.n}</span>
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
-      <div>
-        <p class="eyebrow">The underlying idea</p>
-        <h2>Make valuable things more abundant.</h2>
-      </div>
-      <div class="prose">
-        <p class="large">Agalmics is the study and practice of making valuable things more abundant.</p>
-        <p>That does not mean pretending limits disappear. It means asking a practical question:</p>
-        <div class="callout"><p><strong>Which constraint can we remove next, and what becomes possible when we do?</strong></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
-      <div>
-        <p class="eyebrow">Research and publications</p>
-        <h2>Ideas should leave evidence behind.</h2>
-      </div>
-      <div class="prose">
-        <p>Some ideas become papers. Others become software, experiments, datasets or tools. Some turn out to be wrong.</p>
-        <p class="large">Each outcome can expand what we know.</p>
-        <div class="actions">
-          <a class="button" href={internal('research')}>Explore the research</a>
-          <a class="button secondary" href={internal('projects')}>See current projects</a>
-          <a class="button secondary" href={internal('publications')}>Read publications</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell thesis">
-      <p class="eyebrow">Why this exists</p>
-      <blockquote>The goal is not to produce more ideas. It is to increase our ability to reach worthwhile futures.</blockquote>
-    </div>
-  </section>
+  <ReaderResponse />
 </Layout>
+
+<style>
+  .opening, .commitments { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(2rem, 6vw, 6rem); }
+  .opening { padding-block: clamp(2.5rem, 5.7vw, 5.6rem); align-items: end; }
+  h1 { font-size: clamp(2.7rem, 5.15vw, 4.6rem); line-height: 1.02; text-wrap: balance; }
+  em, .intro a, .action { color: var(--accent); }
+  .intro { font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.5; }
+  .intro p { margin: 0 0 .85rem; }
+  .intro a, .action { font-size: .91rem; font-weight: 660; }
+  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+  .path { display: flex; flex-direction: column; align-items: start; padding: 1.55rem clamp(1rem, 2.6vw, 2.4rem) 2rem; text-decoration: none; }
+  .path:first-child { padding-left: 0; }
+  .path:last-child { padding-right: 0; }
+  .path + .path { border-left: 1px solid var(--line); }
+  .path-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .3rem; margin-bottom: 1.1rem; color: var(--accent); }
+  .path-head .eyebrow { margin: 0; font-size: .7rem; }
+  .path-head svg { width: min(34%, 5.25rem); }
+  .path h2, .commitments h2 { font: 500 clamp(1.75rem, 2.6vw, 2.2rem)/1.08 var(--serif); text-wrap: balance; }
+  .path p { font-size: 1rem; color: #48473f; margin: .85rem 0 1.35rem; }
+  .action { margin-top: auto; border-bottom: 1px solid var(--accent); }
+  .path:is(:hover,:focus-visible) .action { border-bottom-width: 2px; margin-bottom: -1px; }
+  .commitments { grid-template-columns: 1fr 1.15fr; padding-block: clamp(3rem, 6vw, 6rem); }
+  .commitments h2 { font-size: clamp(2.45rem, 4vw, 3.55rem); }
+  .commitments h3 { font-size: 1.1rem; }
+  .commitments p:not(.eyebrow) { margin: .5rem 0 1.45rem; color: #48473f; }
+  @media(max-width: 760px) {
+    .opening, .paths, .commitments { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+    .opening { padding-block: 2rem; }
+    h1 { font-size: clamp(2.28rem, 9.5vw, 3.5rem); }
+    .opening .eyebrow { font-size: .65rem; margin-bottom: .85rem; }
+    .paths { gap: 0; }
+    .path { padding: 1rem 0 1.4rem; }
+    .path + .path { border-left: none; border-top: 1px solid var(--line); }
+    .path-head { margin-bottom: .35rem; }
+    .path-head svg { width: 4.4rem; height: 2.65rem; }
+    .path p { margin: .5rem 0 .8rem; }
+  }
+</style>

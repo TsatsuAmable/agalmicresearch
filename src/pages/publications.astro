@@ -27,18 +27,30 @@ const published = [
   <header class="page-head">
     <div class="shell">
       <p class="eyebrow">Publications</p>
-      <h1>Work that is ready to be read, used or challenged.</h1>
-      <p class="lede">Not every useful result needs to become a conventional paper. This page collects research that has reached a durable public form, including papers, methods, datasets, software and negative results.</p>
+      <h1>Working papers and evidence</h1>
+      <p class="lede">Our working papers propose explanations and tests. They have yet to undergo peer review. For the evidence behind our decisions, start with <a href="/results/">results and corrections</a>.</p>
     </div>
   </header>
+  <section class="shell studies">
+    <div>
+      <p class="eyebrow">Retrospective simulation</p>
+      <h2><a href="/results/#third-review">When is a third review worthwhile?</a></h2>
+      <p>What a simple rule caught and what the combined figure hid. Independent reproduction is still pending.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Study stopped</p>
+      <h2><a href="/results/#citation-study">Why we left citation counts unopened</a></h2>
+      <p>The historical record fell short of the sample we needed. We closed the study before seeing the answers.</p>
+    </div>
+  </section>
 
   <section class="section">
     <div class="shell">
       <div class="section-head">
-        <span class="section-number">Released</span>
+        <span class="section-number">Papers</span>
         <div class="section-copy">
-          <h2>Current public research.</h2>
-          <p>Each item keeps its status visible so exploratory work is not mistaken for a settled conclusion.</p>
+          <h2>Working papers</h2>
+          <p>Select a title to read the argument, its limitations and references.</p>
         </div>
       </div>
       <div class="index-list">
@@ -52,23 +64,6 @@ const published = [
             <span class="index-status">{status}</span>
           </article>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell split">
-      <div>
-        <p class="eyebrow">Current empirical work</p>
-        <h2>Attention Allocation Under Cognitive Abundance.</h2>
-      </div>
-      <div class="prose">
-        <p class="large">The first version produced a useful negative result before the outcome data were opened: the available sample was too small to answer the planned question with enough precision.</p>
-        <p>A larger follow-up is currently limited by trustworthy historical data. A future publication may therefore take the form of a result, a methods contribution, a dataset, or a documented limit rather than a positive finding.</p>
-        <div class="actions">
-          <a class="button" href={internal('projects')}>See the project</a>
-          <a class="button secondary" href={internal('results')}>See results and corrections</a>
-        </div>
       </div>
     </div>
   </section>
@@ -107,3 +102,8 @@ const published = [
     </div>
   </section>
 </Layout>
+<style>
+  .studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--line); padding-block: 2.25rem; }
+  .studies h2 { font: 500 clamp(1.6rem, 2.6vw, 2.1rem)/1.2 var(--serif); }
+  @media(max-width: 760px) { .studies { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+</style>

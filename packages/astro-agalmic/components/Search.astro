@@ -15,7 +15,6 @@ const {
   limit = 40,
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const initialQuery = Astro.url.searchParams.get('q') ?? '';
 ---
 <div class="site-search" data-site-search data-index-url={indexUrl} data-base={base} data-limit={limit} data-empty-message={emptyMessage}>
   <label class="site-search__field">
@@ -23,7 +22,6 @@ const initialQuery = Astro.url.searchParams.get('q') ?? '';
     <input
       type="search"
       name="q"
-      value={initialQuery}
       placeholder={placeholder}
       autocomplete="off"
       data-site-search-input
@@ -48,6 +46,9 @@ const initialQuery = Astro.url.searchParams.get('q') ?? '';
     const base = root.dataset.base ?? '';
     const limit = Number(root.dataset.limit ?? 40);
     const emptyMessage = root.dataset.emptyMessage ?? 'No rendered page contains those terms.';
+    // Static builds cannot see a visitor's query string. Read it before fetching
+    // the index so typing while it loads takes precedence over the bookmark.
+    if (input && !input.value) input.value = new URL(window.location.href).searchParams.get('q') ?? '';
     let entries = [];
 
     const setMeta = (message) => {
@@ -91,7 +92,7 @@ const initialQuery = Astro.url.searchParams.get('q') ?? '';
       history.replaceState(null, '', url);
 
       if (!query) {
-        setMeta(`${entries.length} pages indexed. Search reaches rendered text, not only metadata.`);
+        setMeta(`Search the full text of ${entries.length} pages.`);
         return;
       }
 

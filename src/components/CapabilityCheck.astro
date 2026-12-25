@@ -1,0 +1,94 @@
+---
+const prompts = [
+  { id: 'explain', label: 'Explain', question: 'What did you decide and why?', hint: 'Explain one choice in your own words. Which alternative did you rule out?', retry: 'Revisit one decision and explain why another plausible option lost.' },
+  { id: 'question', label: 'Question', question: 'What could make your answer wrong?', hint: 'Name a failure mode and a check that could uncover it. Try the check if you can.', retry: 'Find a counterexample or a failing test and see whether it changes your answer.' },
+  { id: 'adapt', label: 'Adapt', question: 'Can you handle a change?', hint: 'Change one requirement or assumption. Show what you would do differently and why.', retry: 'Change one requirement and solve that part again without looking at the original answer.' },
+];
+const options = ['On my own', 'With help', 'Not yet'];
+---
+<section id="self-check" class="shell">
+  <div>
+    <p class="eyebrow">Try it yourself</p>
+    <h2>What stayed with you?</h2>
+    <p>Choose one piece of work you completed with AI. Close the assistant and put the answer out of sight. Try each task before choosing a response.</p>
+    <p>For example, if AI helped you write code, explain a design choice, test an edge case and adapt the code to a new input.</p>
+    <p class="muted">This is a reflection exercise. Your choices stay on this page and the lab receives no answers. It cannot tell you whether AI caused a gain in skill.</p>
+  </div>
+  <form id="practice-check" autocomplete="off">
+    {prompts.map((prompt, i) => (
+      <fieldset data-retry={prompt.retry}>
+        <legend><span>{i + 1} · {prompt.label}</span>{prompt.question}</legend>
+        <p>{prompt.hint}</p>
+        <div class="options">
+          {options.map(option => (
+            <label><input type="radio" name={prompt.id} value={option} /> {option}</label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="advice">
+      <p aria-live="polite" data-advice>Try a similar task in a week. Compare what you could do unaided each time.</p>
+      <button type="button" hidden data-save>Save a comparison note</button>
+      <button type="reset">Start again</button>
+    </div>
+    <noscript>Keep a note of your answers so you can compare them later.</noscript>
+  </form>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#practice-check')!;
+  const advice = form.querySelector<HTMLElement>('[data-advice]')!;
+  const save = form.querySelector<HTMLButtonElement>('[data-save]')!;
+  const initial = advice.textContent;
+  const steps = Array.from(form.querySelectorAll('fieldset'));
+  const answers = () => steps.map(step => step.querySelector<HTMLInputElement>('input:checked')?.value);
+  function update() {
+    const selections = answers();
+    const remaining = selections.filter(value => !value).length;
+    save.hidden = remaining > 0;
+    const firstGap = selections.findIndex(value => value !== 'On my own');
+    if (remaining) {
+      advice.textContent = remaining === steps.length ? initial : remaining === 1 ? 'One question left.' : 'Two questions left.';
+      return;
+    }
+    const suggestion = firstGap < 0
+      ? 'Check your reasoning against a source, a test or a colleague’s critique.'
+      : steps[firstGap].dataset.retry;
+    advice.textContent = suggestion + ' Repeat with a similar task in a week to see what you can do unaided.';
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('reset', () => { save.hidden = true; advice.textContent = initial; });
+  window.addEventListener('pageshow', update);
+  save.addEventListener('click', () => {
+    const date = new Date().toLocaleDateString('en-GB', { dateStyle: 'long' });
+    const values = answers();
+    const lines = steps.map((step, i) => step.querySelector('legend span')!.textContent + ' — ' + values[i]);
+    const note = ['Agalmic Research • Personal reflection • ' + date, '', ...lines, '',
+      advice.textContent, '', 'Repeat the exercise at https://agalmicresearch.org/practice/#self-check'];
+    const url = URL.createObjectURL(new Blob([note.join('\n')], {type: 'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'agalmic-self-check.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>
+<style>
+  section { border-top: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 6vw, 6rem); }
+  h2 { font: 500 clamp(2.2rem, 4vw, 3.6rem)/1.05 var(--serif); }
+  .muted { font-size: .94rem; }
+  fieldset { padding: 0; border: 0; min-width: 0; margin: 0 0 1.5rem; }
+  legend { font-size: 1.17rem; font-weight: 650; padding: 0; line-height: 1.35; }
+  legend span { display: block; font-size: .76rem; color: var(--accent); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .4rem; }
+  fieldset p { margin: .35rem 0 .65rem; font-size: 1rem; }
+  .options { display: flex; gap: .4rem; flex-wrap: wrap; }
+  label, button { border: 1px solid var(--line); padding: .55rem .8rem; font: 600 .92rem/1.4 var(--sans); cursor: pointer; min-height: 44px; }
+  label { display: inline-flex; align-items: center; gap: .4rem; }
+  label:has(:checked), label:hover, button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  input { accent-color: var(--accent); margin: 0; }
+  .advice { border-top: 1px solid var(--line); }
+  button { color: var(--ink); background: transparent; margin: 0 .3rem .3rem 0; }
+  [data-save] { background: var(--accent); color: white; }
+  [data-save]:hover { background: var(--ink); }
+  @media(max-width: 800px) { section { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+  @media(max-width: 480px) { label { padding-inline: .5rem; font-size: .83rem; } }
+</style>
